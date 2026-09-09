@@ -138,3 +138,10 @@ DeerFlow는 선택적 실행·검토 계층으로 제안한다. 기본 DeerMem�
 ai-memory 기능 조사는 Codex CLI의 `gpt-6-astra`, 추론 `low`에 위임하고, 별도 도구 소스와 최종 설계를 함께 검토했다. 로컬에서는 CLI help만 확인했다. 실제 세션 본문 열람·export·추출·장기기억 생성·런타임 설치는 하지 않았다.
 
 메인 저장소 AGENTS.md에도 과거 세션 승격의 프로젝트 한정 조건과 새 설계 참조를 추가했다. 문서 내부 링크와 고정 소스 경로, 도식 self-check·1200×800 렌더링을 확인했다. 공식 문서 두 곳은 일반 HEAD 요청이 403이어서 웹 조회 결과로 확인했다.
+
+
+### 2026-09-09: 최종 설계 인터뷰 시작
+
+Wiki 기준 커밋 `4fb27203474f8e88ae4b48b33bbcd86abd9dbd63`의 본문 9개와 목차를 검토하고 [최종 설계 검토 초안](https://github.com/Arous/hivemind/wiki/Final-Design), [용어집](https://github.com/Arous/hivemind/wiki/CONTEXT)을 작성했다. 페이지별 보완점, writer 경합, 보존 만료와 명시적 삭제, 적용 범위별 현재 지식, 조회 계약과 결정 트리를 기록했다. 기반·후보·DeerFlow 문서의 사실 검토는 보조 에이전트에 위임했다.
+
+첫 라운드의 범위·외부 전송·사용자/기기·예산은 사용자 답변 대기다. 기존 ai-memory 채택과 프로젝트 한정 요구를 유지하며 새 도구 채택을 확정하지 않았다. Hindsight 공식 [페이지 API](https://hindsight.vectorize.io/developer/api/knowledge-pages)의 삭제 stale 공백과 태그 필터, [ai-memory v2.1.1 usage](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)의 공개 경계는 문서로 재확인했다. 새 설치·구현·실제 세션 추출·런타임 검증은 하지 않았다. 도식은 기존 제안 구성을 유지하므로 수정하지 않았다.

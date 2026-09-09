@@ -1,6 +1,8 @@
 **프로젝트 기억 위키**
 
 - [홈](https://github.com/Arous/hivemind/wiki/Home)
+- [최종 설계 검토 초안](https://github.com/Arous/hivemind/wiki/Final-Design)
+- [프로젝트 기억 용어](https://github.com/Arous/hivemind/wiki/CONTEXT)
 - [요구사항과 결정](https://github.com/Arous/hivemind/wiki/Requirements-and-Decisions)
 - [기반 도구](https://github.com/Arous/hivemind/wiki/Baseline-Tools)
 - [지식 갱신 후보](https://github.com/Arous/hivemind/wiki/Evolution-Tools)

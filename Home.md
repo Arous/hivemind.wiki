@@ -44,6 +44,10 @@ Hindsight의 Knowledge Pages는 관련 관찰이 바뀌면 현재 설명을 증�
 이 흐름 전체가 이미 동작한다고 검증한 것은 아니다.
 문서·소스 조사로 확인한 개별 기능과, 별도로 만들어야 할 연결을 각 페이지에서 구분한다.
 
+## 최종 설계 진행
+
+[최종 설계 검토 초안](https://github.com/Arous/hivemind/wiki/Final-Design)에서 전체 문서 검토와 설계 인터뷰를 진행 중이다. 아직 최종 합의 전이며 구현하지 않았다. [용어집](https://github.com/Arous/hivemind/wiki/CONTEXT).
+
 ## 페이지 안내
 
 | 페이지 | 읽을 내용 |
