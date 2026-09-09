@@ -2,6 +2,7 @@
 
 - [홈](https://github.com/Arous/hivemind/wiki/Home)
 - [최종 설계 검토 초안](https://github.com/Arous/hivemind/wiki/Final-Design)
+- [ADR-0001 중앙 기억 공유](https://github.com/Arous/hivemind/wiki/ADR-0001-Central-Memory)
 - [프로젝트 기억 용어](https://github.com/Arous/hivemind/wiki/CONTEXT)
 - [요구사항과 결정](https://github.com/Arous/hivemind/wiki/Requirements-and-Decisions)
 - [기반 도구](https://github.com/Arous/hivemind/wiki/Baseline-Tools)
