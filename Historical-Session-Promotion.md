@@ -6,6 +6,10 @@
 
 사용자가 범위를 **프로젝트 단위 기억으로 한정**했다. 이 경로에서는 개인 프로필, 여러 프로젝트에 적용할 범용 취향, 전역 규칙을 생성하지 않는다. 프로젝트 코드·결정·제약·운영 방법에 적용되는 정보만 남긴다. 기존 ai-memory 기반 선택을 유지한다.
 
+## 최종 설계에서 구체화된 경계
+
+[최종 설계 합의안](https://github.com/Arous/hivemind/wiki/Final-Design)이 현재 계약이다. 본인 소유 여러 Ubuntu에서 정제 근거를 중앙에 보내며 SSH·중앙 단일 쓰기를 사용한다. **upstream과 등록된 fork는 같은 project_id**다. repository·branch 적용 조건으로 차이를 구분한다. Obsidian은 선택적 미러이고 기본 검토는 대화다. 아래 기술 비교와 초기 도식은 조사 이력이며 실제 추출은 수행하지 않았다.
+
 ## 추천 기술 조합
 
 | 기술 | Stars¹ | 역할과 확인 수준 | 판단 |
@@ -76,7 +80,7 @@ diagram-design으로 작성한 미구현 설계다. 그림의 문장은 가상 �
 
 ### 1. 프로젝트 범위를 먼저 확정
 
-`(workspace, project)`가 기준 식별자다. `.ai-memory.toml`의 명시적 두 값과 저장소 정체성, 현재/과거 checkout 경로 alias를 매핑한다. worktree와 이동된 경로는 같은 저장소임을 확인한 뒤 연결하고, 동명 폴더·fork·다른 remote를 이름만으로 합치지 않는다. 현재 marker를 과거 모든 세션에 소급 적용하지 않는다. alias에는 유효 기간 또는 해당 세션의 확인 근거를 남긴다. [ai-memory marker 계약](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/marker-file.md)
+`(workspace, project)`가 기준 식별자다. `.ai-memory.toml`의 명시적 두 값과 저장소 정체성, 현재/과거 checkout 경로 alias를 매핑한다. worktree와 이동된 경로는 같은 저장소임을 확인한 뒤 연결하고, 동명 폴더·다른 remote를 이름만으로 합치지 않는다. Q11의 사용자 수정에 따라 upstream과 확인된 fork는 같은 project로 등록하며 repository별 적용 조건을 유지한다. 현재 marker를 과거 모든 세션에 소급 적용하지 않는다. alias에는 유효 기간 또는 해당 세션의 확인 근거를 남긴다. [ai-memory marker 계약](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/marker-file.md)
 
 cwd는 강한 단서지만 충분조건이 아니다. 한 세션에서 여러 저장소를 다루거나 다른 프로젝트를 명시적으로 설계할 수 있다. 이 경우 메시지/작업 단위로 분리하고 사용자의 명시적 대상·파일/저장소 근거가 일치하는 부분만 매핑한다. 세션 전체를 여러 프로젝트에 복사하지 않는다. 소속을 확정할 수 없으면 `unresolved_project`로 보류하고 전역으로 보내지 않는다.
 
@@ -124,7 +128,7 @@ LLM confidence나 등장 횟수 하나로 자동 승인하지 않는다. fork에
 
 검증한 `decisions/`, `concepts/`, `gotchas/`는 `tier:"semantic"`, 프로젝트 절차는 `tier:"procedural"`로 공개 API를 통해 쓴다. 모든 과거 기억을 pinned나 `_rules/`로 올리지 않는다. 장기기억으로 저장되었다고 에이전트의 상시 실행 지침이 되는 것은 아니다. [페이지 쓰기 계약](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/crates/ai-memory-mcp/src/server.rs#L1190) · [기억과 규칙의 경계](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/usage.md)
 
-출처 원장은 프로젝트+native session+event/message ID+source revision을 기준으로 관리한다. 기존 실시간 캡처, 과거 backfill, cass export가 같은 원본을 가리키면 한 근거로 연결한다. importer의 자체 ingest key만으로 이 중복을 해결했다고 보지 않는다. 원본 수정은 새 revision과 대체 관계로 처리하고, 삭제는 근거를 잃은 페이지의 재평가까지 이어져야 한다.
+출처 원장은 프로젝트+native session+event/message ID+source revision을 기준으로 관리한다. 기존 실시간 캡처, 과거 backfill, cass export가 같은 원본을 가리키면 한 근거로 연결한다. importer의 자체 ingest key만으로 이 중복을 해결했다고 보지 않는다. 원본 수정은 새 revision과 대체 관계로 처리한다. 명시적 삭제는 파생 페이지 재평가·제거까지 전파하지만 원문 자연 만료는 출처 부재를 표시하고 기억을 유지한다.
 
 쓰기 전 대상 revision을 다시 읽고 변경됐으면 재대조한다. 현재 `/admin/write-page`의 preflight는 원자적 CAS 보장이 아니므로 초기에는 **프로젝트별 단일 writer**로 자동 쓰기를 직렬화하고 외부 동시 수정은 충돌로 처리한다. 완료 표시는 실제 쓰기 및 프로젝트 한정 read-back 확인 뒤 남긴다. 장애 후에는 대상 본문 hash와 출처를 확인해 재시도한다. [공개 쓰기 경계](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/companion-crates.md)
 

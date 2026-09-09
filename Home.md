@@ -1,27 +1,29 @@
 # 프로젝트 기억을 축적하고 갱신하는 위키
 
-기준일: **2026-09-09** · 상태: **조사 문서 게시, 메모리 런타임 미설치·미시험**
+기준일: **2026-09-09** · 상태: **최종 설계 합의안 게시·전체 확인 대기, 런타임 미설치·미시험**
 
 이 위키는 Claude Code, Codex, OpenCode를 오가면서 프로젝트의 중요한 맥락을 유지하고, 새 근거에 맞추어 현재 지식을 갱신하기 위한 조사와 결정을 기록한다.
 사용자가 **ai-memory를 기반으로 채택**했다. 이는 도구 선택이며 설치 완료를 뜻하지 않는다.
-**Hindsight는 지식 갱신을 보완하는 추천안**이고, 채택·연동·운영 검증은 아직 하지 않았다.
+**Hindsight는 지식 갱신을 보완하는 우선 평가 후보**이고, 채택·연동·운영 검증은 아직 하지 않았다.
 
 ## 현재 결정
 
 | 항목 | 상태 | 의미 |
 | --- | --- | --- |
 | ai-memory | 기반 채택 | 세 에이전트의 캡처와 공통 검색 진입점으로 사용하려는 결정 |
-| Hindsight | 추천, 미검증 | 관찰 통합과 현재 지식 페이지 갱신을 보완할 후보 |
+| Hindsight | 우선 평가, 미채택 | 작은 큐레이터와 같은 데이터로 비교 후 선택 |
 | ai-memory–Hindsight 연결 | 별도 구현 필요 | 공식 연결을 확인하지 못했으며 구현하지 않음 |
 | ECC Continuous Learning v2 | 선택적 후보 | 반복되는 작업 절차 학습이 필요할 때 검토 |
 | 과거 세션 승격 | 프로젝트 한정 요구 확정 | 출처 검증 후 장기기억으로 선별 승격. 구현 전 |
 | DeerFlow | 조건부 후보, 미검증 | 예약 검토·실행 이력 UI. 기억 기반 교체는 추천하지 않음 |
-| Obsidian | 읽기 전용 미러 제안 | 사람이 현재 지식과 근거를 검토하는 창구 |
-| 운영 요구 | 일부 확정 | 1인·여러 Ubuntu·중앙 서버 공유, 정제 발췌 외부 전송, 자동 반영·삭제 원칙 확정. 비용 금액과 운영 세부는 후속 |
+| Obsidian | 선택적 읽기 미러 | 첫 버전의 사람 검토는 에이전트 대화, 미러는 필수 아님 |
+| 운영 요구 | Q1–Q15 합의 | 1인·여러 Ubuntu·중앙 쓰기, SSH, upstream/fork 같은 프로젝트, 보존·품질 목표 |
 
-ai-memory는 Git Markdown 위키를 원본으로 두고 SQLite를 파생 인덱스로 쓰며, Claude/Codex/OpenCode의 네이티브 캡처와 MCP를 제공한다. 평가 기준은 2026-09-08에 릴리스된 v2.1.1이다. [릴리스](https://github.com/akitaonrails/ai-memory/releases/tag/v2.1.1) · [지원 표](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/support-matrix.md)
+ai-memory는 Git Markdown 위키를 원본으로 두고 SQLite에 검색 인덱스와 DB 전용 운영 상태를 보존하며, Claude/Codex/OpenCode의 네이티브 캡처와 MCP를 제공한다. 평가 기준은 2026-09-08에 릴리스된 v2.1.1이다. [릴리스](https://github.com/akitaonrails/ai-memory/releases/tag/v2.1.1) · [지원 표](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/support-matrix.md)
 
 Hindsight의 Knowledge Pages는 관련 관찰이 바뀌면 현재 설명을 증분 갱신하는 기능이다. 이 기능이 ai-memory와 자동으로 연결되는 것은 아니며, 두 시스템 사이의 연결은 제안 단계다. [Knowledge Pages](https://hindsight.vectorize.io/developer/knowledge-pages)
+
+검색 인덱스는 재색인할 수 있지만 전체 SQLite가 Git에서 복원되는 것은 아니다. sessions·observations·handoffs 등은 공식 DB 백업에 포함한다. [복구 범위](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/lifecycle-ops.md#L765)
 
 ## 해결하려는 문제
 
@@ -46,7 +48,9 @@ Hindsight의 Knowledge Pages는 관련 관찰이 바뀌면 현재 설명을 증�
 
 ## 최종 설계 진행
 
-[최종 설계 검토 초안](https://github.com/Arous/hivemind/wiki/Final-Design)에서 전체 문서 검토와 설계 인터뷰를 진행 중이다. 아직 최종 합의 전이며 구현하지 않았다. [용어집](https://github.com/Arous/hivemind/wiki/CONTEXT).
+[최종 설계 합의안](https://github.com/Arous/hivemind/wiki/Final-Design)에 Q1–Q15 답변과 데이터·쓰기·검색·삭제·복구 계약을 통합했다. 문서 전체의 마지막 확인 대기이며 구현하지 않았다. [전체 검토·인터뷰](https://github.com/Arous/hivemind/wiki/Design-Review-and-Interview) · [용어집](https://github.com/Arous/hivemind/wiki/CONTEXT).
+
+Git 이력의 완전 삭제 공개 경로, raw 쓰기 우회 차단, 적용 조건 검색, 오프라인 재수집은 실행 전 필수 관문이다. 엔진·모델·비용 금액은 비교 측정 후 결정한다.
 
 ## 페이지 안내
 

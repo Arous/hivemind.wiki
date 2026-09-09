@@ -1,7 +1,10 @@
 **프로젝트 기억 위키**
 
 - [홈](https://github.com/Arous/hivemind/wiki/Home)
-- [최종 설계 검토 초안](https://github.com/Arous/hivemind/wiki/Final-Design)
+- [최종 설계 합의안](https://github.com/Arous/hivemind/wiki/Final-Design)
+- [전체 문서 검토·인터뷰](https://github.com/Arous/hivemind/wiki/Design-Review-and-Interview)
+- [ADR-0002 단일 쓰기 경계](https://github.com/Arous/hivemind/wiki/ADR-0002-Controlled-Writes)
+- [ADR-0003 upstream·fork 공유](https://github.com/Arous/hivemind/wiki/ADR-0003-Upstream-Forks)
 - [ADR-0001 중앙 기억 공유](https://github.com/Arous/hivemind/wiki/ADR-0001-Central-Memory)
 - [프로젝트 기억 용어](https://github.com/Arous/hivemind/wiki/CONTEXT)
 - [요구사항과 결정](https://github.com/Arous/hivemind/wiki/Requirements-and-Decisions)

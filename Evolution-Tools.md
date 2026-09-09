@@ -3,6 +3,10 @@
 기준일: **2026-09-09** · 모든 판단은 이 세션의 문서·소스 조사에 기반하며 런타임 시험은 하지 않았다.
 Hindsight는 추천이고 ECC는 선택적 후보다. 아래 도구 중 ai-memory 보완재로 배포한 것은 없다.
 
+## 최종 설계의 선택 절차
+
+Q10에서 Hindsight를 우선 평가하되 작은 큐레이터와 동일한 정정·삭제·한국어 검색 근거로 비교한 뒤 선택하기로 합의했다. 아직 Hindsight 채택이 아니다. ECC·DeerFlow는 첫 버전 제외, Obsidian은 선택적 읽기 미러다. [최종 선택 관문](https://github.com/Arous/hivemind/wiki/Final-Design#검증과-선택-관문).
+
 ## 주요 후보 빠른 비교
 
 별 수는 2026-09-09 조회 스냅샷이다. 비교 기준은 ai-memory를 유지하면서 부족한 갱신 기능을 보완하는 데 드는 작업이다. 자세한 근거는 아래 각 도구 항목과 [전체 별 수 기록](https://github.com/Arous/hivemind/wiki/Research-Log)에 있다.

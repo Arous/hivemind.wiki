@@ -14,7 +14,9 @@
 
 ## ai-memory: 채택한 기반
 
-평가 버전은 **v2.1.1**, 릴리스 날짜는 **2026-09-08**이다. Rust 로컬 서버이며 Git Markdown 위키가 데이터 원본이고 SQLite는 파생 인덱스다. [릴리스](https://github.com/akitaonrails/ai-memory/releases/tag/v2.1.1) · [사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
+평가 버전은 **v2.1.1**, 릴리스 날짜는 **2026-09-08**이다. Rust 로컬 서버이며 Git Markdown 위키가 데이터 원본이고 SQLite에는 파생 검색 인덱스와 DB 전용 운영 상태가 함께 있다. [릴리스](https://github.com/akitaonrails/ai-memory/releases/tag/v2.1.1) · [사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
+
+검색 인덱스 재생성과 전체 DB 복구는 다르다. sessions·observations·handoffs·users/tokens·audit 등 DB 전용 상태는 Git만으로 복원하지 못하므로 공식 backup/restore에 포함한다. [복구 범위](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/lifecycle-ops.md#L765)
 
 ### 에이전트별 캡처
 
@@ -92,3 +94,8 @@ Claude/Codex/pi/Hermes 수집은 네이티브로 지원한다. OpenCode는 MCP �
 ## ai-memory 과거 세션 가져오기 보충
 
 네이티브 managed workstream reader, 별도 generic importer, consolidation, 장기 페이지 쓰기는 서로 다른 기능이다. 단일 무실행 일괄 backfill·자동 승격 명령은 확인하지 못했다. 범용 importer는 메시지·용량 제한과 assistant/system 2,000바이트 잘림이 있어 원문 보존용으로 그대로 쓰지 않는다. 프로젝트 근거를 검증한 뒤 공개 쓰기 API로 선별 승격하는 구성을 제안한다. [고정 SHA 근거와 상세 비교](https://github.com/Arous/hivemind/wiki/Historical-Session-Promotion)
+
+
+## 최종 설계에서의 사용 경계
+
+Q12에 따라 중앙 companion만 현재 지식을 쓴다. 위 내장 기능의 존재가 활성화를 의미하지 않는다. 겹치는 자동 개선·수동 consolidation·compaction 쓰기와 raw MCP 권한을 검증해 우회를 막는다. 원격 native spool의 제한과 ID 정규화, 상태/branch 검색 필터와 Git 이력 삭제 공백은 [최종 설계](https://github.com/Arous/hivemind/wiki/Final-Design#공개-기능과-새로-필요한-계약)에 고정 소스와 함께 기록했다. ai-memory의 기본 지원을 Ubuntu 다중 기기 운영 검증으로 확대하지 않는다.

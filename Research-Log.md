@@ -1,6 +1,6 @@
 # 조사 기록과 유지 규칙
 
-기준일: **2026-09-09** · 상태: **과거 세션의 프로젝트 한정 승격 설계까지 게시**
+기준일: **2026-09-09** · 상태: **최종 설계 합의안 게시·전체 확인 대기, 구현·런타임 시험 없음**
 
 ## 조사 범위와 근거 수준
 
@@ -73,6 +73,7 @@
 
 | 오래되었거나 과도한 해석 | 현재 기록 | 근거 |
 | --- | --- | --- |
+| ai-memory SQLite 전체는 파생 인덱스 | 인덱스 외 session·observation·handoff·인증/감사 등 DB 전용 상태 존재. 공식 DB backup/restore 필요 | [복구 범위](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/lifecycle-ops.md#L765) |
 | Mem0 OSS는 add 시 자동 수정·삭제 | OSS v3 자동 add는 ADD-only, 수동 update/delete는 존재 | [마이그레이션](https://docs.mem0.ai/migration/oss-v2-to-v3) |
 | Hindsight에 삭제 처리가 전혀 없음 | 관찰 삭제·재도출은 있고 페이지 stale 삭제 감지가 공백 | [관찰](https://hindsight.vectorize.io/developer/observations) · [페이지 API](https://hindsight.vectorize.io/developer/api/knowledge-pages) |
 | Hindsight Knowledge Pages도 로드맵 | 백엔드는 구현, Obsidian mental-model UX가 로드맵 | [페이지](https://hindsight.vectorize.io/developer/knowledge-pages) · [플러그인](https://hindsight.vectorize.io/sdks/integrations/obsidian) |
@@ -93,7 +94,7 @@
 - ECC confidence decay의 실행 observer/CLI 동작은 검증되지 않았다.
 - 한국어 recall, 프로젝트 격리, 에이전트 전환, 중복·실패 재시도는 시험하지 않았다.
 - gbrain은 README만, ReMe와 open-second-brain은 메타데이터만 봤다.
-- 외부 전송 범위·여러 Ubuntu 공유·비용 상한 정책은 1차 설계 인터뷰에서 일부 확정했다. 2차 인터뷰에서 1인·중앙 Ubuntu 공유와 자동 반영·삭제 원칙도 확정했다. 제공자·보존/삭제 세부·비용 금액·UI 편집은 미정이다.
+- 외부 전송 범위·여러 Ubuntu 공유·비용 상한 정책은 1차 설계 인터뷰에서 일부 확정했다. 2차 인터뷰에서 1인·중앙 Ubuntu 공유와 자동 반영·삭제 원칙도 확정했다. 3차에서 SSH·fork 공유·쓰기에 대한 경계·대화 검토·삭제/복구·품질 목표까지 합의했다. 엔진·제공자·비용 금액·실제 배포 값은 측정 후 결정한다.
 
 ## 변경 시 유지 규칙
 
@@ -157,3 +158,14 @@ Wiki 기준 커밋 `4fb27203474f8e88ae4b48b33bbcd86abd9dbd63`의 본문 9개와 
 사용자가 Q5–Q9 추천에 동의했다. 본인 소유 여러 Ubuntu와 중앙 서버, 단절 중 수집·재전송 및 온라인 공유 검색, 근거가 명확한 신규 지식·명시적 정정의 자동 반영, 자연 만료와 명시적 삭제 구분을 확정했다. 추가 서비스 운영은 허용하되 Hindsight 채택과 비용 상한 금액은 비교·소규모 측정 뒤 정한다. 이는 측정을 이번에 실행하라는 요청이 아니다.
 
 [설계 문서](https://github.com/Arous/hivemind/wiki/Final-Design)·요구사항·Home·용어집을 갱신하고 중앙화 절충을 [ADR-0001](https://github.com/Arous/hivemind/wiki/ADR-0001-Central-Memory)에 기록했다. Wiki 원본 원칙과 페이지 탐색을 위해 ADR은 Wiki 최상위 페이지에 둔다. 3차 질문에는 엔진 선택 관문, 접속·프로젝트 식별, 쓰기·검색, 사람 검토, 보존·복구, 품질 목표를 제안으로 남겼다. 도구 버전은 기존 조사 기준이며 신규 설치·코드 구현·실행 검증은 없다. 기존 구성도는 과거 추천 도식으로 유지하고 중앙 Ubuntu 도식은 구성 세부 확정 후 작성한다.
+
+
+### 2026-09-09: 최종 설계 합의안 작성과 Q10–Q15 반영
+
+사용자가 Q10·Q12–Q15 추천을 수용했고 Q11에서 **upstream의 fork도 같은 프로젝트**로 수정했다. 초기 fork 분리 추천은 폐기하고 repository·branch 적용 조건으로 분리하는 계약과 ADR-0003을 작성했다. 원문/현재 지식/명령 권한 구분, 중앙 단일 writer, 제한된 검색·본문 읽기, 삭제·복구 상태, 수치 품질 기준과 G0–G4 관문을 [최종 설계](https://github.com/Arous/hivemind/wiki/Final-Design)에 통합했다. 전체 문서의 마지막 확인 대기이며 런타임 구현 완료가 아니다.
+
+[검토·인터뷰](https://github.com/Arous/hivemind/wiki/Design-Review-and-Interview)에 원래 9개 본문·목차 검토와 Q1–Q15를 보존했다. ADR-0002 단일 쓰기 경계, ADR-0003 fork 공유, 용어집을 갱신하고 관련 Home·요구사항·구성·과거 승격·기반·후보·DeerFlow·검증·목차를 일치시켰다. 중앙 Ubuntu 도식과 과거 승격 도식의 HTML/PNG를 함께 갱신하고 초기 아키텍처 도식은 연구 이력 이름으로 보존했다. 한국어는 기존 Pretendard/Apple SD Gothic Neo 폰트 스택으로 표시하며 HTML의 환경별 fallback과 달리 PNG는 고정 렌더다.
+
+ai-memory v2.1.1 commit `f616c764baef85eb3a9d8743ba33832726fb7260`를 보조 에이전트가 읽기 전용 재검토했다. native spool 제한(실패 8회·7일·10,000개), session ID namespace 공백, compaction/수동 쓰기 경로, raw token 쓰기 권한·상태/branch 검색 필터 부재를 확인했다. 고정 소스 링크는 최종 설계의 공개 기능 표에 모았다. Git objects·commit message와 기존 backup까지 지우는 공개 경로는 확인하지 못해 완전 삭제 운영 관문으로 남겼다. 사용자 정책을 우회하여 런타임 파일을 직접 수정하지 않는다.
+
+기존 SQLite 전체 파생 인덱스 설명을 정정했다. [공식 복구 문서](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/lifecycle-ops.md#L765)에 DB 전용 상태가 있어 전체 DB 백업을 포함한다. 최종 문서 검토에서 삭제 중 publishing의 sequence 재확인과 별도 삭제 사본 내구성 확인 후 접수 성공 조건도 보완했다. 신규 메모리 엔진 설치·실제 세션 열람/추출·LLM 호출·실행 시험은 하지 않았다.

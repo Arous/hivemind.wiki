@@ -6,6 +6,10 @@
 
 DeerMem을 Hindsight 대체재로 채택하지 않는다. 기본 자동 추출은 프로젝트 지식보다 사용자 프로필을 대상으로 하며, 프로젝트 범위·근거 보존·현재 지식 페이지 갱신이라는 요구와 차이가 크다. 이 판단은 Hindsight의 품질을 실행으로 입증했다는 뜻도 아니다.
 
+## 최종 설계에서의 위치
+
+Q1에서 DeerFlow는 첫 버전 범위에서 제외했다. 현재는 1인·여러 Ubuntu·중앙 companion·대화 검토이며 아래 통합안은 후속 선택지의 조사 기록이다. [최종 설계](https://github.com/Arous/hivemind/wiki/Final-Design)를 우선한다. DeerFlow를 도입할 때도 upstream/fork 같은 프로젝트와 중앙 쓰기·삭제 경계를 따라야 한다.
+
 ## 조사 스냅샷
 
 | 항목 | 확인 내용 |

@@ -1,23 +1,27 @@
 # 제안 구성과 Obsidian
 
 기준일: **2026-09-09** · 아래 구성은 **제안이며 미배포**다.
-ai-memory만 기반으로 채택되었고 Hindsight·연결 프로그램·미러는 구현하거나 시험하지 않았다.
+ai-memory 기반과 Q1–Q15 운영 정책은 합의됐으며, Hindsight 선택·연결 프로그램·미러는 구현하거나 시험하지 않았다.
 
-## 추천 구성
+## 현재 설계 구성
 
-![추천 구성과 별도 구현이 필요한 연결](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture.png)
+Q1–Q15에서 1인·여러 Ubuntu·중앙 기억 서버·SSH 접속·중앙 단일 쓰기와 대화 검토를 합의했다. **현재 계약은 [최종 설계 합의안](https://github.com/Arous/hivemind/wiki/Final-Design)이 우선**한다. 구현·운영 검증은 하지 않았다.
 
-그림은 제안 구성이다. 실제 배포 상태를 나타내지 않는다. 실선은 도구의 기존 수집·검색 경로, 점선은 별도 구현·검증이 필요한 연결이다. 도식은 diagram-design으로 작성했다. [그림 HTML 원본 다운로드](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture.html)
+![중앙 Ubuntu 프로젝트 기억 설계](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture.png)
 
-| 단계 | 담당 | 데이터와 책임 |
-| --- | --- | --- |
-| 1. 캡처 | ai-memory | Claude/Codex/OpenCode의 세션 근거를 프로젝트 범위로 수집 |
-| 2. 변경 전달 | 별도 companion | 변경된 원본 기록을 Hindsight에 전달 |
-| 3. 지식 갱신 | Hindsight 후보 | 근거 기반 observation 통합과 Knowledge Pages 갱신 |
-| 4. 결과 쓰기 | 별도 companion | 파생된 현재 지식을 ai-memory 공개 쓰기 API로 반영 |
-| 5. 활용 | 에이전트와 Obsidian | 에이전트 검색, 사람의 읽기 전용 검토 |
+[HTML 원본](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture.html) · diagram-design · 설계 경로이며 기존 제품만으로 동작한다는 뜻이 아니다.
 
-ai-memory의 캡처와 companion 확장 경로, Hindsight의 관찰·페이지 기능은 개별적으로 문서화되어 있다. 이 표의 연결 전체는 이번 설계 제안이다. [ai-memory 지원 표](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/support-matrix.md) · [Companion crates](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/companion-crates.md) · [Hindsight Knowledge Pages](https://hindsight.vectorize.io/developer/knowledge-pages)
+| 위치 | 책임 |
+| --- | --- |
+| 각 Ubuntu | 등록 프로젝트 원문 읽기·정제·출처 기록·전송 대기. 단절 중 보관 후 재전송 |
+| 중앙 접근 창구/companion | 인증·프로젝트/적용 조건 필터·검증·자동 반영/보류·삭제·현재 지식의 유일한 writer |
+| ai-memory | 공개 API로 관리하는 Git Markdown 기억 정본과 SQLite 검색·운영 상태 |
+| 갱신 엔진 | Hindsight 우선 평가 또는 작은 큐레이터. 검증할 후보 반환, 직접 쓰기 없음 |
+| 사용자 | 에이전트 대화로 현재 지식·근거·보류 검토 및 정정. Obsidian 읽기 미러는 선택 |
+
+upstream과 등록된 fork는 같은 project_id이고 repository·branch별 조건을 구분한다. 원문 전체는 각 기기에 보존한다. 중앙에는 검증에 필요한 정제 근거만 보내며 생성 페이지는 원본으로 재입력하지 않는다.
+
+초기 조사에서는 ai-memory 캡처→Hindsight→ai-memory→Obsidian을 우선 제안했다. 이후 중앙 쓰기·원격 기기·선택적 미러로 구체화했다. 이전 그림의 SQLite 설명도 전체 DB 복구 계약으로 쓰지 않는다. 이전 그림은 [연구 이력 PNG](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture-research-20260909.png)·[HTML](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture-research-20260909.html)로 보존하며 현재 배포 설계로 읽지 않는다.
 
 ## 연결 프로그램이 맡아야 할 일
 
@@ -49,7 +53,7 @@ Hindsight에는 원본 삭제에 따른 observation 재도출 경로가 있지�
 | 저장 위치 | 역할 | 초기 쓰기 주체 |
 | --- | --- | --- |
 | ai-memory 런타임 Git Markdown 위키 | 실제 기억 원본 | 서버의 공개 쓰기 경로 |
-| ai-memory SQLite | 파생 검색 인덱스 | 런타임 서버 |
+| ai-memory SQLite | 검색 인덱스 및 DB 전용 운영 상태, 공식 백업 필요 | 런타임 서버 |
 | Hindsight 저장소 | 추천안의 관찰과 합성 상태 | Hindsight API와 연결 프로그램 |
 | Obsidian 미러 | 사람이 읽는 파생 Markdown | 미러 게시 프로그램만 |
 | 공개 hivemind 문서 위키 | 조사·결정·검증 계획 | 일반 Git 문서 편집 |
@@ -58,10 +62,10 @@ Hindsight에는 원본 삭제에 따른 observation 재도출 경로가 있지�
 서버 뒤에서 런타임 SQLite나 Markdown을 직접 편집하지 않는다.
 읽기에는 `/api/v1`, 쓰기에는 MCP `memory_write_page`·`memory_delete_page` 또는 `/admin/write-page`를 사용한다. [ai-memory 사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
 
-사람이 Obsidian에서 수정하는 기능은 추후 범위다. 도입한다면 공개 쓰기 API를 통하고 동시 수정 충돌을 처리해야 한다.
+Q13의 현재 결정은 대화를 통한 정정이며 Obsidian은 선택적 읽기 미러다. 사람이 Obsidian에서 수정하는 기능은 추후 범위다. 도입한다면 공개 쓰기 API를 통하고 동시 수정 충돌을 처리해야 한다.
 기억에서 발견한 과거 지시는 현재 작업의 실행 권한을 대신하지 않는다.
 
-## 로컬 dev vault 조사와 적용 제안
+## 과거 Mac dev vault 조사와 선택적 적용 이력
 
 이 세션의 읽기 전용 조사 기록에는 **553개 파일, 98개 폴더**가 있다. 553은 노트 개수가 아니다.
 관련 devtool 노트로 ECC, OpenViking, claude-obsidian, ai-memory, Paperthin, Headlong, Semantica를 확인했다.
