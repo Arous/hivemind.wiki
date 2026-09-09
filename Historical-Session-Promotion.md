@@ -8,7 +8,7 @@
 
 ## 최종 설계에서 구체화된 경계
 
-[최종 설계 합의안](https://github.com/Arous/hivemind/wiki/Final-Design)이 현재 계약이다. 본인 소유 여러 Ubuntu에서 정제 근거를 중앙에 보내며 SSH·중앙 단일 쓰기를 사용한다. **upstream과 등록된 fork는 같은 project_id**다. repository·branch 적용 조건으로 차이를 구분한다. Obsidian은 선택적 미러이고 기본 검토는 대화다. 아래 기술 비교와 초기 도식은 조사 이력이며 실제 추출은 수행하지 않았다.
+[상세 설계 초안](https://github.com/Arous/hivemind/wiki/Final-Design)이 현재 계약이다. 본인 소유 여러 Ubuntu에서 정제 근거를 중앙에 보내며 SSH·중앙 단일 쓰기를 사용한다. **upstream과 등록된 fork는 같은 project_id**다. repository·branch 적용 조건으로 차이를 구분한다. Obsidian은 선택적 미러이고 기본 검토는 대화다. 아래 기술 비교와 초기 도식은 조사 이력이며 실제 추출은 수행하지 않았다.
 
 ## 추천 기술 조합
 

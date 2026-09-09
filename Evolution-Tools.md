@@ -5,7 +5,7 @@ Hindsight는 추천이고 ECC는 선택적 후보다. 아래 도구 중 ai-memor
 
 ## 최종 설계의 선택 절차
 
-Q10에서 Hindsight를 우선 평가하되 작은 큐레이터와 동일한 정정·삭제·한국어 검색 근거로 비교한 뒤 선택하기로 합의했다. 아직 Hindsight 채택이 아니다. ECC·DeerFlow는 첫 버전 제외, Obsidian은 선택적 읽기 미러다. [최종 선택 관문](https://github.com/Arous/hivemind/wiki/Final-Design#검증과-선택-관문).
+Q10 당시 비교 후 선택안을 제안했으나 사용자가 엔진 선택을 설계에서 끝내도록 정정했다. 상세 기능·책임 재검토 결과 **첫 버전 Hindsight 제외·직접 큐레이터를 현재 권고(Q16 대기)**한다. [고정 소스와 판단 변경 이유](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions). 아래 후보 평가는 초기 조사 이력이며 현재 권고와 구분한다. ECC·DeerFlow는 첫 버전 제외, Obsidian은 선택적 읽기 미러다. [최종 선택 관문](https://github.com/Arous/hivemind/wiki/Final-Design#검증과-선택-관문).
 
 ## 주요 후보 빠른 비교
 

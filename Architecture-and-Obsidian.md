@@ -5,7 +5,7 @@ ai-memory 기반과 Q1–Q15 운영 정책은 합의됐으며, Hindsight 선택�
 
 ## 현재 설계 구성
 
-Q1–Q15에서 1인·여러 Ubuntu·중앙 기억 서버·SSH 접속·중앙 단일 쓰기와 대화 검토를 합의했다. **현재 계약은 [최종 설계 합의안](https://github.com/Arous/hivemind/wiki/Final-Design)이 우선**한다. 구현·운영 검증은 하지 않았다.
+Q1–Q15에서 1인·여러 Ubuntu·중앙 기억 서버·SSH 접속·중앙 단일 쓰기와 대화 검토를 합의했다. **현재 계약은 [상세 설계 초안](https://github.com/Arous/hivemind/wiki/Final-Design)이 우선**한다. 구현·운영 검증은 하지 않았다.
 
 ![중앙 Ubuntu 프로젝트 기억 설계](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture.png)
 
@@ -16,7 +16,7 @@ Q1–Q15에서 1인·여러 Ubuntu·중앙 기억 서버·SSH 접속·중앙 단
 | 각 Ubuntu | 등록 프로젝트 원문 읽기·정제·출처 기록·전송 대기. 단절 중 보관 후 재전송 |
 | 중앙 접근 창구/companion | 인증·프로젝트/적용 조건 필터·검증·자동 반영/보류·삭제·현재 지식의 유일한 writer |
 | ai-memory | 공개 API로 관리하는 Git Markdown 기억 정본과 SQLite 검색·운영 상태 |
-| 갱신 엔진 | Hindsight 우선 평가 또는 작은 큐레이터. 검증할 후보 반환, 직접 쓰기 없음 |
+| 갱신 엔진 | 직접 큐레이터 권고(Q16 대기). 검증할 후보 반환, 직접 쓰기 없음 |
 | 사용자 | 에이전트 대화로 현재 지식·근거·보류 검토 및 정정. Obsidian 읽기 미러는 선택 |
 
 upstream과 등록된 fork는 같은 project_id이고 repository·branch별 조건을 구분한다. 원문 전체는 각 기기에 보존한다. 중앙에는 검증에 필요한 정제 근거만 보내며 생성 페이지는 원본으로 재입력하지 않는다.

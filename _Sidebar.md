@@ -1,7 +1,8 @@
 **프로젝트 기억 위키**
 
 - [홈](https://github.com/Arous/hivemind/wiki/Home)
-- [최종 설계 합의안](https://github.com/Arous/hivemind/wiki/Final-Design)
+- [상세 설계 초안](https://github.com/Arous/hivemind/wiki/Final-Design)
+- [엔진·삭제 방식 결정](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions)
 - [전체 문서 검토·인터뷰](https://github.com/Arous/hivemind/wiki/Design-Review-and-Interview)
 - [ADR-0001 중앙 기억 공유](https://github.com/Arous/hivemind/wiki/ADR-0001-Central-Memory)
 - [ADR-0002 단일 쓰기 경계](https://github.com/Arous/hivemind/wiki/ADR-0002-Controlled-Writes)
