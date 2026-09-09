@@ -144,3 +144,7 @@ world/experience의 실제 발화자·작업 주체 분류, 관찰의 사용자 
 ### 기억 기반 개발·검토의 후속 평가
 
 [단독·통합 비교](https://github.com/Arous/hivemind/wiki/Standalone-vs-Hindsight)에 따라 기억 수·모델 confidence를 품질 향상으로 간주하지 않는다. 정정 후 과거 결정 회귀, 잘못된 기억의 검출·수정, 동일 실패 재발, 새 요구사항 완료율과 리뷰 결함, 작업당 비용·시간을 평가한다. 개발 실행기를 이번에 구현하거나 시험했다는 뜻은 아니다.
+
+### Hindsight 단독 대안의 검증 항목
+
+[세 구성 비교](https://github.com/Arous/hivemind/wiki/Three-Way-Memory-Comparison)에 Hindsight 단독을 추가했다. 선택 시 generated mental model과 채택 snapshot의 차이, 지연된 refresh의 과거 결정 회귀, 제어 원장과 Hindsight의 일관된 복구, snapshot/history를 포함한 삭제, 커넥터의 정제·과거 import·중단 세션·offline 수집을 검증해야 한다. 이번 비교는 구현 실행 결과가 아니다.

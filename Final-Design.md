@@ -306,3 +306,7 @@ ACK 유실·중복·native spool 한도·장기 단절·원문 만료·LLM 실�
 ## 지속적 기억과 개발 자동화 관점의 비교
 
 사용자가 지속적으로 갱신·영속화되는 기억을 기반으로 새 요구사항의 개발·검토 자동화를 구축하려는 최종 목적을 명시했다. ai-memory 자체의 자동 개선도 실제 지식 본문을 갱신하므로 저장 전용 도구로 제한해 비교하지 않는다. [단독·통합 장단점 분석](https://github.com/Arous/hivemind/wiki/Standalone-vs-Hindsight)을 추가했다. Q16 이력은 유지하고 Q18 역할 계약은 결정 전이다. 자동화 구현·merge·배포는 이번 작업 범위가 아니다.
+
+## Hindsight 단독까지 확장한 비교
+
+사용자가 Hindsight를 유일한 기억 엔진으로 사용하는 구성도 비교하도록 요청했다. [세 구성 비교](https://github.com/Arous/hivemind/wiki/Three-Way-Memory-Comparison)는 ai-memory 유지 전제를 풀고 영속화·기억 진화·현재본 승인·운영·자동화 적합성을 비교한다. Hindsight 단독도 유효한 후보이며 기존 두 구성만의 권고는 이 확장 비교와 함께 읽는다. 현재는 분석이며 ai-memory 채택·Q16을 임의 변경하지 않는다.

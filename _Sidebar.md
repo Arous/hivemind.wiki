@@ -26,3 +26,4 @@ ai-memory 기반 · Hindsight 융합 채택 · 미구현·미시험
 
 - [단독·통합과 개발 자동화 비교](https://github.com/Arous/hivemind/wiki/Standalone-vs-Hindsight)
 - [ai-memory 자체 기억 진화 검토](https://github.com/Arous/hivemind/wiki/Native-Memory-Evolution)
+- [세 구성 비교: Hindsight 단독 포함](https://github.com/Arous/hivemind/wiki/Three-Way-Memory-Comparison)

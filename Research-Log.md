@@ -195,3 +195,11 @@ Q16에서 Hindsight 융합과 세계 사실·경험·관찰·정신모델 활용
 [비교 문서](https://github.com/Arous/hivemind/wiki/Standalone-vs-Hindsight)를 추가했다. ai-memory v2.1.1 `f616c764baef85eb3a9d8743ba33832726fb7260`의 auto-improvement·eval 문서와 구현을 재검토했다. 저장 전용으로 비칠 수 있던 역할 설명을 정정하고 내장 지식 수정과 Hindsight 관찰·정신모델의 재사용 가치를 비교했다. Hindsight 기준은 `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`, 공식 개념 문서 재조회일은 오늘이다. 자동 개발·검토는 별도 실행·검증·결과 환류가 필요하다는 설계 분석이며 런타임 성능 우위는 미측정이다. Q16 선택 이력·Q17 정책은 유지하고 Q18은 미결정이다. 설치·모델 호출·세션 추출·자동 개발은 하지 않았다. 현재 구성 변경을 확정하지 않아 기존 도식을 바꾸지 않고 비교표로 설명했다.
 
 소스 상세 검토에서 auto-improve의 patch 대상이 `_rules/`·`procedures/`로 제한됨을 확인해 문서의 넓은 표현을 정정했다. cross-session experience는 구현돼 있고 같은 검증 경로를 사용한다. feedback·curator·rules promotion의 실제 범위는 [소스 검토](https://github.com/Arous/hivemind/wiki/Native-Memory-Evolution)에 기록했다. 소스 검토를 보조 에이전트에 위임했으며 Wiki 링크와 게시 렌더링을 확인한다.
+
+## 2026-09-09: Hindsight 단독을 포함한 세 구성 비교
+
+[세 구성 비교](https://github.com/Arous/hivemind/wiki/Three-Way-Memory-Comparison)를 추가했다. ai-memory 유지 전제를 풀고 Hindsight 자체의 영속화·정신모델·Knowledge Pages·코딩 에이전트 통합을 검토했다. ai-memory는 Hindsight의 저장·읽기 페이지에 필수 의존성이 아니며, 두 엔진 동기화를 제거하는 단독안을 설계 후보로 추가했다. 자동 생성본의 채택 상태는 기본 기능으로 보장된다고 하지 않고 companion의 채택 snapshot·revision·삭제 원장 보완을 명시했다. 단독도 별도 수집·정책·실행 구성이 필요하다.
+
+ai-memory pin `f616c764baef85eb3a9d8743ba33832726fb7260`, Hindsight pin `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1` 및 오늘 조회한 공식 API·설치·통합 문서를 사용했다. 소스 사실 확인은 보조 에이전트에 위임했다. 비교표로 제시하며 구성 선택이 변경되지 않아 기존 도식은 유지한다. Q16 채택 이력과 Q17의 ai-memory 한정 정책을 유지한다. 설치·구현·개인 세션 추출·LLM 호출·실행 품질 시험은 하지 않았다.
+
+추가 고정 소스 확인: Hindsight의 공개 정신모델 create/update에는 임의 content 입력이 없어 정확한 채택본 저장을 native 기능으로 가정하지 않았다. 공식 backup/restore·Knowledge Pages Markdown export·통합 coding-agents의 정규화 과거 대화 import를 확인했다. 통합 패키지의 기능과 사용자의 중앙 쓰기·정제·과거 이력 완전성 요구 사이의 공백을 별도로 기록했다. 관련 Wiki 페이지·내부 링크·출처·게시 표 렌더링을 검증한다.
