@@ -80,3 +80,7 @@ Hindsight의 Knowledge Pages는 관련 관찰이 바뀌면 현재 설명을 증�
 ## Hindsight 단독까지 확장한 비교
 
 사용자가 Hindsight를 유일한 기억 엔진으로 사용하는 구성도 비교하도록 요청했다. [세 구성 비교](https://github.com/Arous/hivemind/wiki/Three-Way-Memory-Comparison)는 ai-memory 유지 전제를 풀고 영속화·기억 진화·현재본 승인·운영·자동화 적합성을 비교한다. Hindsight 단독도 유효한 후보이며 기존 두 구성만의 권고는 이 확장 비교와 함께 읽는다. 현재는 분석이며 ai-memory 채택·Q16을 임의 변경하지 않는다.
+
+## 여러 코딩 에이전트의 Hindsight 공유 검토
+
+[다중 에이전트 지원 검토](https://github.com/Arous/hivemind/wiki/Hindsight-Multi-Agent-Support)에서 Claude Code·Codex CLI·OpenCode의 실제 자동 주입·수집 adapter와 같은 project bank 공유를 확인했다. 전체 tool result 수집, OpenCode 과거 로컬 이력 import, 기본 repo 이름 충돌 등의 한계를 구분한다. 기억 공유와 ai-memory managed workstream의 작업/세션 연속성은 다른 기능이다. 설치·실행 시험은 하지 않았다.

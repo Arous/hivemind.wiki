@@ -203,3 +203,9 @@ Q16에서 Hindsight 융합과 세계 사실·경험·관찰·정신모델 활용
 ai-memory pin `f616c764baef85eb3a9d8743ba33832726fb7260`, Hindsight pin `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1` 및 오늘 조회한 공식 API·설치·통합 문서를 사용했다. 소스 사실 확인은 보조 에이전트에 위임했다. 비교표로 제시하며 구성 선택이 변경되지 않아 기존 도식은 유지한다. Q16 채택 이력과 Q17의 ai-memory 한정 정책을 유지한다. 설치·구현·개인 세션 추출·LLM 호출·실행 품질 시험은 하지 않았다.
 
 추가 고정 소스 확인: Hindsight의 공개 정신모델 create/update에는 임의 content 입력이 없어 정확한 채택본 저장을 native 기능으로 가정하지 않았다. 공식 backup/restore·Knowledge Pages Markdown export·통합 coding-agents의 정규화 과거 대화 import를 확인했다. 통합 패키지의 기능과 사용자의 중앙 쓰기·정제·과거 이력 완전성 요구 사이의 공백을 별도로 기록했다. 관련 Wiki 페이지·내부 링크·출처·게시 표 렌더링을 검증한다.
+
+## 2026-09-09: Hindsight의 Claude·Codex·OpenCode 실제 연결 검토
+
+[다중 에이전트 검토](https://github.com/Arous/hivemind/wiki/Hindsight-Multi-Agent-Support)를 추가했다. Hindsight pin `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`, coding-agents manifest 0.5.2의 실제 hooks/plugin/parser/config를 확인했다. 자동 reflect는 기본 세션 첫 eligible prompt이며 tool 호출 경로와 구분했다. 세 parser의 도구 결과 누락·32 MiB tail, repo basename bank 충돌, Codex README legacy flag와 installer의 현대 hooks flag 차이를 기록했다. Claude/Codex 로컬 과거 import와 OpenCode 자동 import 제외를 구별했다.
+
+ai-memory pin `f616c764baef85eb3a9d8743ba33832726fb7260`의 managed workstreams는 같은 작업의 도구 전환·native session 복귀에 관한 별도 장점임을 확인했다. 소스 검토는 보조 에이전트 두 명과 나누었다. 다중 에이전트 지원만으로 ai-memory가 필수라는 근거는 없지만 실제 Ubuntu·CLI 버전 호환과 검증 근거 수집은 미시험이다. 코드·설정·런타임을 변경하지 않았고 실제 세션·LLM을 사용하지 않았다. 구성 선택은 바꾸지 않아 기존 도식은 유지하며 지원표로 설명했다. 관련 Wiki·목차·출처와 게시 렌더링을 확인한다.

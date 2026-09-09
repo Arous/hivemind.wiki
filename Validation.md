@@ -148,3 +148,7 @@ world/experience의 실제 발화자·작업 주체 분류, 관찰의 사용자 
 ### Hindsight 단독 대안의 검증 항목
 
 [세 구성 비교](https://github.com/Arous/hivemind/wiki/Three-Way-Memory-Comparison)에 Hindsight 단독을 추가했다. 선택 시 generated mental model과 채택 snapshot의 차이, 지연된 refresh의 과거 결정 회귀, 제어 원장과 Hindsight의 일관된 복구, snapshot/history를 포함한 삭제, 커넥터의 정제·과거 import·중단 세션·offline 수집을 검증해야 한다. 이번 비교는 구현 실행 결과가 아니다.
+
+### Hindsight 다중 에이전트 연결
+
+[지원 검토](https://github.com/Arous/hivemind/wiki/Hindsight-Multi-Agent-Support)의 Claude→Codex→OpenCode 회상, 다른 Ubuntu의 동일 프로젝트, 동일 basename의 다른 repo 격리, 중단 세션·32 MiB tail 손실, 도구 결과 evidence 보완, Codex 현대/legacy hook 설정과 실제 실행을 검증한다. 자동 reflect 첫 프롬프트와 추가 명시적 조회를 구별해 테스트한다.

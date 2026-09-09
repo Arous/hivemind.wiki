@@ -85,3 +85,7 @@ Q17은 ai-memory reset 정책을 수용한 결정이다. Hindsight 단독으로 
 - **통합:** Hindsight의 기억 엔진과 ai-memory의 독립적인 위키·검토 운영 환경을 모두 반드시 유지해야 할 때. 단순 영속화·Markdown 보기·코딩 에이전트 연결만으로 통합을 필수라고 할 근거는 부족하다.
 
 이번 요청은 ai-memory 유지 전제를 풀고 비교하는 것이므로, 현재 목적에는 Hindsight 단일 기억 엔진을 우선 검토하는 판단을 추가한다. 이전 ai-memory 단일 엔진 권고는 ai-memory 유지 시 통합이 필수는 아니라는 비교로 남긴다. 선정 결과를 사용자에게 넘겨둔 채 최종 설계라고 부르지 않으며, 기존 결정 변경은 사용자의 선택 후 기록한다. 구현·설치·유료 모델 호출·실제 세션 추출은 수행하지 않았다.
+
+## 여러 코딩 에이전트의 Hindsight 공유 검토
+
+[다중 에이전트 지원 검토](https://github.com/Arous/hivemind/wiki/Hindsight-Multi-Agent-Support)에서 Claude Code·Codex CLI·OpenCode의 실제 자동 주입·수집 adapter와 같은 project bank 공유를 확인했다. 전체 tool result 수집, OpenCode 과거 로컬 이력 import, 기본 repo 이름 충돌 등의 한계를 구분한다. 기억 공유와 ai-memory managed workstream의 작업/세션 연속성은 다른 기능이다. 설치·실행 시험은 하지 않았다.

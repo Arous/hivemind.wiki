@@ -154,3 +154,7 @@ LLM confidence나 등장 횟수 하나로 자동 승인하지 않는다. fork에
 - 사용자에게 현재 결론·이유·원본 근거·수집 시각·대체된 과거를 보여준다.
 
 **현재는 모두 미시험이다.** 실제 세션 본문을 읽거나 장기기억을 생성하지 않았다. [공통 검증 계획](https://github.com/Arous/hivemind/wiki/Validation)에 결과를 함께 남긴다.
+
+## 여러 코딩 에이전트의 Hindsight 공유 검토
+
+[다중 에이전트 지원 검토](https://github.com/Arous/hivemind/wiki/Hindsight-Multi-Agent-Support)에서 Claude Code·Codex CLI·OpenCode의 실제 자동 주입·수집 adapter와 같은 project bank 공유를 확인했다. 전체 tool result 수집, OpenCode 과거 로컬 이력 import, 기본 repo 이름 충돌 등의 한계를 구분한다. 기억 공유와 ai-memory managed workstream의 작업/세션 연속성은 다른 기능이다. 설치·실행 시험은 하지 않았다.
