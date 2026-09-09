@@ -1,5 +1,8 @@
 # 세 구성 비교: ai-memory 단독·Hindsight 단독·통합
 
+> **현재 상태(2026-09-09): Hindsight 단독 채택.** 이 페이지의 이전 후보·융합 비교는 선택 근거와 이력이다. 현재 구현 기준은 [상세 설계](https://github.com/Arous/hivemind/wiki/Final-Design)와 [ADR-0006](https://github.com/Arous/hivemind/wiki/ADR-0006-Hindsight-Only)다.
+
+
 조사일: 2026-09-09 · 상태: 설계 비교·사용자 선택 전·미구현·미시험.
 
 ai-memory v2.1.1 `f616c764baef85eb3a9d8743ba33832726fb7260`, Hindsight API manifest 0.9.2 `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`를 기준으로 한다. 최신 공식 문서는 조회일의 설명이며 pin과 확인 범위를 구별한다. 기존 ai-memory 채택·Q16 융합 이력은 이 비교만으로 철회하지 않는다.

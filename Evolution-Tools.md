@@ -1,5 +1,8 @@
 # 지식 갱신과 절차 학습 후보
 
+> **현재 상태(2026-09-09): Hindsight 단독 채택.** 이 페이지의 이전 후보·융합 비교는 선택 근거와 이력이다. 현재 구현 기준은 [상세 설계](https://github.com/Arous/hivemind/wiki/Final-Design)와 [ADR-0006](https://github.com/Arous/hivemind/wiki/ADR-0006-Hindsight-Only)다.
+
+
 기준일: **2026-09-09** · 모든 판단은 이 세션의 문서·소스 조사에 기반하며 런타임 시험은 하지 않았다.
 Hindsight는 추천이고 ECC는 선택적 후보다. 아래 도구 중 ai-memory 보완재로 배포한 것은 없다.
 

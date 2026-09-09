@@ -1,5 +1,8 @@
 # DeerFlow 분석과 hivemind 통합 설계
 
+> **현재 상태(2026-09-09): Hindsight 단독 채택.** 이 페이지의 이전 후보·융합 비교는 선택 근거와 이력이다. 현재 구현 기준은 [상세 설계](https://github.com/Arous/hivemind/wiki/Final-Design)와 [ADR-0006](https://github.com/Arous/hivemind/wiki/ADR-0006-Hindsight-Only)다.
+
+
 기준일: **2026-09-09** · 상태: **소스 검토와 통합 제안, 미설치·미시험**
 
 **통합은 가능하다. ai-memory를 기억의 기반으로 유지하고, DeerFlow는 예약 검토·연구 실행·작업 이력 UI가 필요할 때 선택적으로 추가하는 구성이 적합하다.** 메모리 자동 갱신만 필요하면 기존 연결 프로그램에 작은 예약 큐레이터를 두는 편이 단순하다. DeerFlow 전체 플랫폼을 필수 의존성으로 만들 이유는 아직 없다.

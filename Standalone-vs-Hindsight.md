@@ -1,5 +1,8 @@
 # ai-memory 단독과 Hindsight 통합 — 지속적 기억과 개발 자동화
 
+> **현재 상태(2026-09-09): Hindsight 단독 채택.** 이 페이지의 이전 후보·융합 비교는 선택 근거와 이력이다. 현재 구현 기준은 [상세 설계](https://github.com/Arous/hivemind/wiki/Final-Design)와 [ADR-0006](https://github.com/Arous/hivemind/wiki/ADR-0006-Hindsight-Only)다.
+
+
 기준일: 2026-09-09 · 설계 분석·미구현·미시험. Q16의 융합 채택 이력은 유지하되 사용자가 결정 전 비교를 요청했으므로 Q18 역할 계약은 확정하지 않는다. 이번 분석으로 단독 구성으로의 변경을 사용자 결정으로 기록하지 않는다.
 
 ## 결론

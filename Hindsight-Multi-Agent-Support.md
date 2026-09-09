@@ -1,5 +1,8 @@
 # Hindsight 단독의 여러 코딩 에이전트 지원
 
+> **현재 상태(2026-09-09): Hindsight 단독 채택.** 이 페이지의 이전 후보·융합 비교는 선택 근거와 이력이다. 현재 구현 기준은 [상세 설계](https://github.com/Arous/hivemind/wiki/Final-Design)와 [ADR-0006](https://github.com/Arous/hivemind/wiki/ADR-0006-Hindsight-Only)다.
+
+
 검토일: 2026-09-09 · 문서·소스 확인, 설치·실행·세션 추출 없음.
 
 기준: Hindsight commit `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`, 해당 소스의 coding-agents package manifest **0.5.2**. 서버 API manifest 0.9.2와 별개의 버전이며 npm 배포물·사용자 설치본의 동작을 시험한 것이 아니다.

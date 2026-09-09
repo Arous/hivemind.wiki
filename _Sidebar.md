@@ -19,7 +19,7 @@
 
 기준: 2026-09-09
 
-ai-memory 기반 · Hindsight 융합 채택 · 미구현·미시험
+Hindsight 단독 채택 · 상세 설계 중 · 미구현
 
 - [ADR-0004 Hindsight 융합](https://github.com/Arous/hivemind/wiki/ADR-0004-Hindsight-Fusion)
 - [ADR-0005 공식 초기화·재게시](https://github.com/Arous/hivemind/wiki/ADR-0005-Reset-and-Republish)
@@ -28,3 +28,6 @@ ai-memory 기반 · Hindsight 융합 채택 · 미구현·미시험
 - [ai-memory 자체 기억 진화 검토](https://github.com/Arous/hivemind/wiki/Native-Memory-Evolution)
 - [세 구성 비교: Hindsight 단독 포함](https://github.com/Arous/hivemind/wiki/Three-Way-Memory-Comparison)
 - [Hindsight 다중 에이전트 지원](https://github.com/Arous/hivemind/wiki/Hindsight-Multi-Agent-Support)
+
+- [ADR-0006 Hindsight 단독](https://github.com/Arous/hivemind/wiki/ADR-0006-Hindsight-Only)
+- [Hindsight 삭제·재구축](https://github.com/Arous/hivemind/wiki/Hindsight-Deletion-and-Rebuild)

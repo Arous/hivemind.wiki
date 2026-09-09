@@ -209,3 +209,12 @@ ai-memory pin `f616c764baef85eb3a9d8743ba33832726fb7260`, Hindsight pin `1081a2e
 [다중 에이전트 검토](https://github.com/Arous/hivemind/wiki/Hindsight-Multi-Agent-Support)를 추가했다. Hindsight pin `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`, coding-agents manifest 0.5.2의 실제 hooks/plugin/parser/config를 확인했다. 자동 reflect는 기본 세션 첫 eligible prompt이며 tool 호출 경로와 구분했다. 세 parser의 도구 결과 누락·32 MiB tail, repo basename bank 충돌, Codex README legacy flag와 installer의 현대 hooks flag 차이를 기록했다. Claude/Codex 로컬 과거 import와 OpenCode 자동 import 제외를 구별했다.
 
 ai-memory pin `f616c764baef85eb3a9d8743ba33832726fb7260`의 managed workstreams는 같은 작업의 도구 전환·native session 복귀에 관한 별도 장점임을 확인했다. 소스 검토는 보조 에이전트 두 명과 나누었다. 다중 에이전트 지원만으로 ai-memory가 필수라는 근거는 없지만 실제 Ubuntu·CLI 버전 호환과 검증 근거 수집은 미시험이다. 코드·설정·런타임을 변경하지 않았고 실제 세션·LLM을 사용하지 않았다. 구성 선택은 바꾸지 않아 기존 도식은 유지하며 지원표로 설명했다. 관련 Wiki·목차·출처와 게시 렌더링을 확인한다.
+
+
+## 2026-09-09 — Hindsight 단독 채택으로 설계 전환
+
+사용자가 “hindsight 단독 사용으로 설계 진행”을 명시했다. [ADR-0006](https://github.com/Arous/hivemind/wiki/ADR-0006-Hindsight-Only)으로 이전 ai-memory 채택과 Q16 융합을 대체했다. Q17 ai-memory reset 합의는 Hindsight 삭제 승인으로 전용하지 않으며 Q18 역할 분담 질문은 폐기한다. 구현·설치·실제 기억 처리·실행 검증은 하지 않았다.
+
+Home, Requirements-and-Decisions, Final-Design, Architecture-and-Obsidian, Historical-Session-Promotion, Validation 및 현재 도식을 단독 엔진 기준으로 갱신했다. 이전 상세 설계는 Pre-Hindsight-Only 페이지와 hybrid-archive HTML/PNG로 보존하고 비교 문서에 현재 상태를 표시했다. Q19 채택본 snapshot과 Q20 프로젝트 bank 세대 재구축은 추천이며 아직 사용자 확정이 아니다.
+
+삭제 조사 기준은 Hindsight commit `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`(API manifest 0.9.2)이다. 작업 취소는 cooperative cancellation이며 종료 장벽이 아니다. Bank 삭제의 SQL cascade와 별도 export blob 정리는 구분해야 한다. 문서 단위 삭제만으로 모든 정신모델·이력·작업 payload 삭제를 보장하지 않는다. 정확한 경로와 1차 소스는 [Hindsight-Deletion-and-Rebuild](https://github.com/Arous/hivemind/wiki/Hindsight-Deletion-and-Rebuild)에 기록했다. 이는 소스 검토 결과이며 삭제 실행 검증 결과가 아니다.

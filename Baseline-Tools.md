@@ -1,5 +1,8 @@
 # 기반 도구와 최초 후보
 
+> **현재 상태(2026-09-09): Hindsight 단독 채택.** 이 페이지의 이전 후보·융합 비교는 선택 근거와 이력이다. 현재 구현 기준은 [상세 설계](https://github.com/Arous/hivemind/wiki/Final-Design)와 [ADR-0006](https://github.com/Arous/hivemind/wiki/ADR-0006-Hindsight-Only)다.
+
+
 기준일: **2026-09-09** · 문서·소스 검토 결과이며 실행 시험 결과가 아니다.
 
 ## 최초 다섯 후보의 역할
