@@ -14,7 +14,7 @@ ai-memory v2.1.1은 Codex CLI 0.145.0 이후의 네이티브 SessionEnd를 문�
 
 ## 확정한 목표와 검증 전에 정할 값
 
-Q1–Q15에서 1인·여러 Ubuntu·SSH 중앙 접속, upstream/fork의 같은 project_id, 중앙 writer, 대화 정정, 정제 발췌 전송, 보존·품질 목표를 합의했다. Hindsight 사용 여부는 Q16에서 설계 결정으로 닫는다. 모델/제공자·예산 금액·서버 자원·대기 한도·백업 위치는 구체 계약에 따라 시험/배포 전에 정한다. 소규모 시험 자체의 예산도 호출 전에 설정한다.
+Q16에서 Hindsight 융합과 세계 사실·경험·관찰·정신모델 활용을 채택했다. Q17에서 공식 reset·공개 API 재게시와 전체 Git 이력 초기화·일시 중단을 수용했다. 역할·검색 계약은 상세 설계 중이며 설치·실행하지 않았다. [결정과 융합안](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions).
 
 | 목표 | 측정 계약 |
 | --- | --- |
@@ -135,4 +135,8 @@ ECC는 반복 절차의 근거가 충분할 때 선택적으로 평가한다.
 
 ## 상세 설계 재개 후 검증 경계 정정
 
-권한·검색은 공개 HTTP wrapper라는 구현 경로를 정했으므로 기능 선택이 아니라 우회·상태·조건 테스트 대상이다. 삭제는 공식 reset과 공개 재게시를 사용하는 Q17 정책을 먼저 결정한다. 미지원 기능을 실행 테스트에서 알아서 해결할 항목으로 남기지 않는다. [구체 선택과 API 계약](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions).
+권한·검색은 공개 HTTP wrapper라는 구현 경로를 정했으므로 기능 선택이 아니라 우회·상태·조건 테스트 대상이다. 삭제는 Q17에서 채택한 공식 reset과 공개 재게시 절차를 구체화하고 검증한다. 미지원 기능을 실행 테스트에서 알아서 해결할 항목으로 남기지 않는다. [구체 선택과 API 계약](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions).
+
+### 융합 추가 검증
+
+world/experience의 실제 발화자·작업 주체 분류, 관찰의 사용자 결정 덮어쓰기 방지, 정신모델 history 삭제와 재게시 차단, 두 엔진 부분 실패, 생성 문서의 근거 재유입을 검증한다. 모델/제공자·예산 금액·서버 자원·대기 한도·백업 위치는 구체 계약에 따라 시험/배포 전에 정한다. 소규모 시험 자체의 예산도 호출 전에 설정한다.

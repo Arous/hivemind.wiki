@@ -19,4 +19,7 @@
 
 기준: 2026-09-09
 
-ai-memory 기반 채택 · Hindsight 추천·미시험
+ai-memory 기반 · Hindsight 융합 채택 · 미구현·미시험
+
+- [ADR-0004 Hindsight 융합](https://github.com/Arous/hivemind/wiki/ADR-0004-Hindsight-Fusion)
+- [ADR-0005 공식 초기화·재게시](https://github.com/Arous/hivemind/wiki/ADR-0005-Reset-and-Republish)

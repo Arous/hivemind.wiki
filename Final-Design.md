@@ -4,7 +4,7 @@
 
 본인 소유 여러 Ubuntu에서 Claude Code·Codex·OpenCode의 프로젝트 근거를 수집하고 중앙 Ubuntu에서 검증된 현재 지식으로 관리한다. upstream과 그 fork는 같은 프로젝트 기억을 공유하되 repository·branch·버전별 적용 조건을 구분한다. 에이전트는 제한된 창구로 기억을 조회하고 후보를 제출하며 현재 지식의 쓰기는 중앙 처리 프로그램만 담당한다.
 
-**설계 문서다. 설치·코드 구현·실제 세션 추출·유료 모델 호출·운영 검증은 수행하지 않았다.** ai-memory 기반 선택은 확정이다. 현재 권고는 첫 버전에서 Hindsight를 제외하고 직접 큐레이터를 두는 것이며 Q16 결정 대기다. 모델·비용·서버 자원은 측정 후 대량 처리 전에 정한다. 검증 관문이 실패하면 운영을 시작하지 않는다.
+Q16에서 Hindsight 융합과 세계 사실·경험·관찰·정신모델 활용을 채택했다. Q17에서 공식 reset·공개 API 재게시와 전체 Git 이력 초기화·일시 중단을 수용했다. 역할·검색 계약은 상세 설계 중이며 설치·실행하지 않았다. [결정과 융합안](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions).
 
 ## 현재 문서의 한계와 완료 기준 정정
 
@@ -23,7 +23,7 @@
 
 제품이 제공하지 않는 기능을 단순히 검증 관문이라고 적는 것으로 해결하지 않는다. 지원 API로 구현할 방법을 정하거나 사용자와 요구/구성 변경을 결정한다. 결정이 끝나기 전 최종 확인을 다시 요청하지 않는다.
 
-[엔진·삭제 방식의 구체적인 검토와 Q16·Q17](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions)을 추가했다. 공개 HTTP 기반 권한·검색 wrapper의 구현 경로는 확인했고, 삭제는 공식 reset과 공개 재게시를 사용하는 정책 선택이 남았다.
+[엔진·삭제 방식의 구체적인 검토와 Q16·Q17](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions)을 추가했다. 공개 HTTP 기반 권한·검색 wrapper의 구현 경로는 확인했고, 삭제는 Q17에서 공식 reset과 공개 재게시 정책을 채택했다.
 
 ## 목차
 
@@ -51,7 +51,7 @@
 | 비용 | 초기 backfill·월간 상한 분리. 상한 도달 시 새 추출 중단, 저장된 기억 검색 유지 | Q4·Q9 |
 | 자동 반영 | 근거가 명확한 신규 지식·명시적 사용자 정정은 검증 후 자동 반영. 충돌·근거 부족은 보류 | Q7 |
 | 만료·삭제 | 자연 만료와 명시적 삭제 구분. 삭제는 검색 차단 및 파생물 전파 | Q8·Q14 |
-| 갱신 엔진 | 기존 비교 후 선택안을 재검토. 첫 버전 Hindsight 제외·직접 큐레이터 권고, Q16 대기 | Q9·Q10 및 사용자 정정 |
+| 갱신 엔진 | Hindsight 융합, 네 기억 개념 활용 | Q16 사용자 결정. 역할 계약은 후속 설계 |
 | 연결·정체성 | SSH 터널·기기별 인증. upstream과 등록된 fork는 같은 프로젝트 ID | Q11 사용자 수정 포함 |
 | 쓰기·사용 | 중앙만 현재 지식 쓰기. 작업 시작·주요 결정 전에 recall | Q12 |
 | 사람의 창구 | 대화로 조회·정정·보류 해소. Obsidian 읽기 미러는 선택 | Q13 |
@@ -73,7 +73,7 @@ diagram-design으로 작성한 **미구현 설계도**다. [HTML 원본](https:/
 | 중앙 접근 창구 | 기기 인증, 허용 프로젝트 검증, 후보 제출, 검색·본문 읽기, 사용자 정정 | SSH로 이 창구에만 접근. raw ai-memory MCP/admin 권한 미배포 |
 | 중앙 처리 프로그램(companion) | 정제 근거·출처 원장, 후보 검증, 반영 상태, 삭제 차단 목록, 비용 원장 | 현재 지식의 유일한 쓰기 주체. ai-memory 공개 쓰기 API 사용 |
 | ai-memory | Git Markdown 기억 정본, SQLite 검색 인덱스·DB 전용 운영 상태 | 중앙 전용. 에이전트·수집기에 현재 지식 쓰기 자격증명 없음 |
-| 선택한 갱신 엔진 | 근거에서 갱신 후보 합성 | 권고는 직접 큐레이터(Q16 대기). 결과는 후보이며 직접 활성화 금지 |
+| 갱신 엔진 | Hindsight 융합, 네 기억 개념 활용 | Q16 사용자 결정. 역할 계약은 후속 설계 |
 | 사용자 | 프로젝트 등록·충돌 해소·정정/삭제·운영 상한 결정 | 기존 에이전트 대화 이용. 새 관리 UI 없음 |
 
 접근 창구와 worker는 **하나의 companion 프로그램의 책임**이며 별도 마이크로서비스가 아니다. 출처·job·비용·삭제 원장은 companion 소유 SQLite 하나로 시작한다. 이는 ai-memory 런타임 SQLite 직접 편집과 다르다. 외부 큐 플랫폼은 두지 않는다. 첫 worker는 직렬 처리하며 긴 모델 호출 중에도 조회·삭제 차단 요청을 받을 수 있어야 한다. 10분 목표가 부하 측정에서 실패할 때 프로젝트별 병렬 처리를 검토한다.
@@ -210,7 +210,7 @@ correct/forget 요청의 권한 근거는 현재 대화의 사용자 요청이�
 
 삭제 차단 목록은 본문 없이 opaque ID·관계·적용 진행만 보존한다. “주장을 잊기”는 관련 근거·파생 지식도 차단하며 다른 파일명·새 job ID만으로 재승격하지 않는다. 나중에 발견한 원문도 차단된 lineage이면 재수집하지 않는다. 새 독립 근거가 같은 주장을 뒷받침하더라도 기존 forget 범위와 대조하고 자동 복원하지 않는다.
 
-**Git 이력 삭제는 정책 선택이 남았다.** HTTP delete/purge/compact만으로는 Git objects·commit message·이전 backup이 제거되지 않는다. 추가 조사에서 공식 운영 CLI reset이 wiki/.git·db·raw 전체를 초기화함을 확인했다. [Q17의 재구축안](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions#전체-재구축-삭제안--q17-승인-전-제안)은 보존할 페이지를 공개 읽기로 manifest에 확보한 뒤 공식 reset과 공개 write-page 재게시를 수행한다. 임의 런타임 직접 편집은 하지 않는다. 모든 프로젝트의 Git 커밋 이력 초기화·일시 검색 중단을 수용할지 Q17로 결정한다. 승인 전 실행하지 않는다. [공식 reset](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/crates/ai-memory-cli/src/commands/reset.rs#L19)
+**Q17에서 공식 reset·공개 재게시를 채택했다.** HTTP delete/purge/compact만으로는 Git objects·commit message·이전 backup이 제거되지 않는다. 추가 조사에서 공식 운영 CLI reset이 wiki/.git·db·raw 전체를 초기화함을 확인했다. [Q17의 재구축안](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions#전체-재구축-삭제안--q17-채택)은 보존할 페이지를 공개 읽기로 manifest에 확보한 뒤 공식 reset과 공개 write-page 재게시를 수행한다. 임의 런타임 직접 편집은 하지 않는다. 모든 프로젝트의 Git 커밋 이력 초기화·일시 검색 중단은 Q17에서 수용했다. 설계만 승인됐으며 실행하지 않는다. [공식 reset](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/crates/ai-memory-cli/src/commands/reset.rs#L19)
 
 ## 실패와 재시도
 
@@ -256,7 +256,7 @@ correct/forget 요청의 권한 근거는 현재 대화의 사용자 요청이�
 | memory_query에 status/repository/branch 조건 없음 | query·read 모두 companion 상태·적용 조건 검증 | [QueryArgs](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/crates/ai-memory-mcp/src/server.rs#L473) |
 | SQLite에는 검색 외 DB 전용 운영 상태도 존재 | 공식 DB backup/restore를 일관된 백업에 포함 | [복구 범위](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/lifecycle-ops.md#L765) |
 | 공개 memory_write_page/delete 존재 | 정본·인덱스는 공식 API, 완료 read-back | [usage](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/usage.md) |
-| HTTP purge/compact 후 Git 이력 잔존. 공식 CLI reset은 전체 wiki/db/raw 초기화 | Q17에서 reset·공개 재게시와 일시 중단 정책 결정 | [lifecycle](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/lifecycle-ops.md#L32) |
+| HTTP purge/compact 후 Git 이력 잔존. 공식 CLI reset은 전체 wiki/db/raw 초기화 | Q17 채택: reset·공개 재게시와 일시 중단, 실행은 검증 전 | [lifecycle](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/lifecycle-ops.md#L32) |
 | Hindsight 삭제 stale 감지 공백, tags는 all_strict 필터 | 프로젝트별 bank·근거/페이지 태그 계약, 삭제 후 재평가·확인 | [페이지 API](https://hindsight.vectorize.io/developer/api/knowledge-pages) |
 
 첫 구현 검증안은 ai-memory를 LLM 자동 개선 없이 저장·검색 기반으로 두고 합성을 companion에 모으는 것이다. SessionEnd·scheduler·experience 설정만으로 완성됐다고 하지 않는다. 수동 memory_consolidate와 compaction 이벤트의 쓰기를 검증한다. 내부 adapter를 안정적 공개 API로 오인하지 않는다.
@@ -271,7 +271,7 @@ Ubuntu·세 에이전트·ai-memory 버전을 고정하고 비공개 원문 없�
 
 ### G1 — 선택한 엔진의 작은 표본 검증
 
-엔진 선택은 Q16에서 설계 결정으로 끝낸다. 첫 버전 Hindsight 제외·직접 큐레이터가 현재 권고이며, 동의 전 채택으로 기록하지 않는다. 구체 근거와 대안 비용은 [엔진 검토](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions)에 있다. 두 엔진의 전체 구현을 먼저 만드는 것을 전제하지 않는다.
+Q16에서 Hindsight 융합과 세계 사실·경험·관찰·정신모델 활용을 채택했다. Q17에서 공식 reset·공개 API 재게시와 전체 Git 이력 초기화·일시 중단을 수용했다. 역할·검색 계약은 상세 설계 중이며 설치·실행하지 않았다. [결정과 융합안](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions).
 
 선택 후 허용 검증 프로젝트에서 세 에이전트·upstream/fork·정정·과거 재생·만료·삭제·혼합 범위의 고정 표본으로 그 구현을 검증한다. 표본 범위·제공자·소규모 시험 비용 한도를 먼저 정한다. 미달 시 선택한 구현의 원인을 수정하며 구조 변경이 필요할 때 새 설계 결정으로 재검토한다. 측정 결과가 없는 지금 품질이 입증됐다고 주장하지 않는다.
 

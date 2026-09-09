@@ -4,14 +4,14 @@
 
 이 위키는 Claude Code, Codex, OpenCode를 오가면서 프로젝트의 중요한 맥락을 유지하고, 새 근거에 맞추어 현재 지식을 갱신하기 위한 조사와 결정을 기록한다.
 사용자가 **ai-memory를 기반으로 채택**했다. 이는 도구 선택이며 설치 완료를 뜻하지 않는다.
-**현재 권고는 첫 버전에서 Hindsight를 제외하고 중앙 직접 큐레이터를 사용하는 안**이며 사용자 결정(Q16) 대기다. 초기 Hindsight 우선 추천의 변경 근거는 [엔진 검토](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions)에 기록한다.
+Q16에서 Hindsight 융합과 세계 사실·경험·관찰·정신모델 활용을 채택했다. Q17에서 공식 reset·공개 API 재게시와 전체 Git 이력 초기화·일시 중단을 수용했다. 역할·검색 계약은 상세 설계 중이며 설치·실행하지 않았다. [결정과 융합안](https://github.com/Arous/hivemind/wiki/Engine-and-Deletion-Decisions).
 
 ## 현재 결정
 
 | 항목 | 상태 | 의미 |
 | --- | --- | --- |
 | ai-memory | 기반 채택 | 세 에이전트의 캡처와 공통 검색 진입점으로 사용하려는 결정 |
-| Hindsight | 미채택·제외 권고 | 직접 큐레이터와의 책임 중복·삭제·비용 관리 부담. Q16 결정 대기 |
+| Hindsight | 융합 방향 채택(Q16) | 세계 사실·경험·관찰·정신모델 활용. 역할 계약 설계 중·미구현 |
 | ai-memory–Hindsight 연결 | 별도 구현 필요 | 공식 연결을 확인하지 못했으며 구현하지 않음 |
 | ECC Continuous Learning v2 | 선택적 후보 | 반복되는 작업 절차 학습이 필요할 때 검토 |
 | 과거 세션 승격 | 프로젝트 한정 요구 확정 | 출처 검증 후 장기기억으로 선별 승격. 구현 전 |
@@ -48,9 +48,9 @@ Hindsight의 Knowledge Pages는 관련 관찰이 바뀌면 현재 설명을 증�
 
 ## 상세 설계 진행
 
-[상세 설계 초안](https://github.com/Arous/hivemind/wiki/Final-Design)에 Q1–Q15 답변과 데이터·쓰기·검색·삭제·복구 계약을 통합했다. 엔진과 삭제 방식 등 핵심 선택이 남아 있어 상세 설계를 계속 진행한다. 구현하지 않았다. [전체 검토·인터뷰](https://github.com/Arous/hivemind/wiki/Design-Review-and-Interview) · [용어집](https://github.com/Arous/hivemind/wiki/CONTEXT).
+[상세 설계 초안](https://github.com/Arous/hivemind/wiki/Final-Design)에 Q1–Q15 답변과 데이터·쓰기·검색·삭제·복구 계약을 통합했다. Q16·Q17을 반영했으며 융합의 역할·검색·삭제 계약을 상세 설계한다. 구현하지 않았다. [전체 검토·인터뷰](https://github.com/Arous/hivemind/wiki/Design-Review-and-Interview) · [용어집](https://github.com/Arous/hivemind/wiki/CONTEXT).
 
-공개 HTTP를 감싸는 권한·검색 경로는 구체화했다. Git 이력 삭제는 공식 reset·공개 재게시와 그 유지보수 중단을 수용할지 Q17에서 결정한다. 엔진은 지금 설계에서 선택하고 실제 모델 품질·비용은 구현 후 검증한다.
+공개 HTTP를 감싸는 권한·검색 경로는 구체화했다. Git 이력 삭제는 Q17에서 공식 reset·공개 재게시와 그 유지보수 중단을 수용했다. 융합 방향은 선택했으며 실제 모델 품질·비용은 구현 후 검증한다.
 
 ## 페이지 안내
 
