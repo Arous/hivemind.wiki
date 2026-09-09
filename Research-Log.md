@@ -189,3 +189,9 @@ Home·요구사항·현재 설계·후보·구성·검증·목차를 현재 상�
 ## 2026-09-09: Q16 Hindsight 융합·Q17 공식 재구축 채택
 
 Q16에서 Hindsight 융합과 세계 사실·경험·관찰·정신모델 활용을 채택했다. Q17에서 공식 reset·공개 API 재게시와 전체 Git 이력 초기화·일시 중단을 수용했다. 역할·검색 계약은 상세 설계 중이며 설치·실행하지 않았다. 기존 제외 추천은 이력으로 보존하고 현재 권고에서 교체했다. 네 기억 개념과 역할 분담(Q18), 현재 지식 우선·필요시 경험 탐색(후속 제안)을 후속 제안으로 기록했다. retain·observations·mental models 공식 문서를 재확인했으며 고정 소스 기준은 Hindsight `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`, ai-memory `f616c764baef85eb3a9d8743ba33832726fb7260`이다. 관련 본문·용어집·ADR·구성도 HTML/PNG를 갱신한다. 런타임 설치·세션 추출·모델 호출·reset은 수행하지 않았다.
+
+## 2026-09-09: 단독·통합 재비교와 최종 자동화 목적 명료화
+
+[비교 문서](https://github.com/Arous/hivemind/wiki/Standalone-vs-Hindsight)를 추가했다. ai-memory v2.1.1 `f616c764baef85eb3a9d8743ba33832726fb7260`의 auto-improvement·eval 문서와 구현을 재검토했다. 저장 전용으로 비칠 수 있던 역할 설명을 정정하고 내장 지식 수정과 Hindsight 관찰·정신모델의 재사용 가치를 비교했다. Hindsight 기준은 `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`, 공식 개념 문서 재조회일은 오늘이다. 자동 개발·검토는 별도 실행·검증·결과 환류가 필요하다는 설계 분석이며 런타임 성능 우위는 미측정이다. Q16 선택 이력·Q17 정책은 유지하고 Q18은 미결정이다. 설치·모델 호출·세션 추출·자동 개발은 하지 않았다. 현재 구성 변경을 확정하지 않아 기존 도식을 바꾸지 않고 비교표로 설명했다.
+
+소스 상세 검토에서 auto-improve의 patch 대상이 `_rules/`·`procedures/`로 제한됨을 확인해 문서의 넓은 표현을 정정했다. cross-session experience는 구현돼 있고 같은 검증 경로를 사용한다. feedback·curator·rules promotion의 실제 범위는 [소스 검토](https://github.com/Arous/hivemind/wiki/Native-Memory-Evolution)에 기록했다. 소스 검토를 보조 에이전트에 위임했으며 Wiki 링크와 게시 렌더링을 확인한다.

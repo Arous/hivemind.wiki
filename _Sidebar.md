@@ -23,3 +23,6 @@ ai-memory 기반 · Hindsight 융합 채택 · 미구현·미시험
 
 - [ADR-0004 Hindsight 융합](https://github.com/Arous/hivemind/wiki/ADR-0004-Hindsight-Fusion)
 - [ADR-0005 공식 초기화·재게시](https://github.com/Arous/hivemind/wiki/ADR-0005-Reset-and-Republish)
+
+- [단독·통합과 개발 자동화 비교](https://github.com/Arous/hivemind/wiki/Standalone-vs-Hindsight)
+- [ai-memory 자체 기억 진화 검토](https://github.com/Arous/hivemind/wiki/Native-Memory-Evolution)
