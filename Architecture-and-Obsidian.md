@@ -79,6 +79,14 @@ Hindsight 노트는 표적 검색에서 찾지 못했으나, vault 전체에 없
 
 Hindsight의 베타 Obsidian 플러그인은 Obsidian→bank 방향이다. 여기서 제안하는 생성 지식→Obsidian 읽기 미러를 그대로 제공한다고 보면 안 된다. [Obsidian 통합](https://hindsight.vectorize.io/sdks/integrations/obsidian)
 
+## 선택적 DeerFlow 실행 계층
+
+예약 검토와 실행 UI가 필요하면 DeerFlow를 companion의 MCP 클라이언트로 추가한다. DeerFlow 중단이 기본 수집·갱신을 막지 않는 구성이며, 내장 DeerMem은 초기 비활성화 제안이다. 현재 지식의 읽기 창구는 ai-memory/Obsidian으로 유지한다. 아래 도식의 모든 추가 연결은 미구현이다. [상세 설계와 소스 근거](https://github.com/Arous/hivemind/wiki/DeerFlow-Integration)
+
+![선택적 DeerFlow 통합 제안](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/deerflow-integration.png)
+
+[도식 HTML 원본](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/deerflow-integration.html) · diagram-design 제작
+
 ## 더 작은 대안
 
 ai-memory 내장 개선에 예약 큐레이터 하나를 더하는 방식으로 먼저 시작할 수 있다.

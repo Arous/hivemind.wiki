@@ -11,6 +11,7 @@ Hindsight는 추천이고 ECC는 선택적 후보다. 아래 도구 중 ai-memor
 | --- | ---: | --- | --- |
 | [ECC](https://github.com/affaan-m/ECC) | 253,959 | 반복 작업의 instinct·절차 | 선택적 CLv2. Claude 중심 관찰이며 세 에이전트 동등 지원 아님 |
 | [Hermes](https://github.com/NousResearch/hermes-agent) | 243,343 | 자체 에이전트의 기억·스킬 | 전체 런타임 도입 부담이 큼 |
+| [DeerFlow](https://github.com/bytedance/deer-flow) | 82,099 | 예약 실행·검토, 사용자 프로필 기억 | 선택적 실행 UI. DeerMem의 프로젝트 추출 범위가 요구와 다름 |
 | [Mem0](https://github.com/mem0ai/mem0) | 64,913 | 현재 OSS v3는 자동 추가 | 자동 수정·삭제 요구에는 별도 판단기가 필요 |
 | [OpenViking](https://github.com/volcengine/OpenViking) | 36,051 | 세션에서 기억 생성·수정·삭제 | 세 에이전트 지원은 구체적이나 두 번째 플랫폼 |
 | [Graphiti](https://github.com/getzep/graphiti) | 30,698 | 시간에 따른 사실 관계 | 그래프 DB와 현재 지식 페이지 작성이 추가 과제 |
@@ -133,3 +134,7 @@ OpenCode는 부분 지원이다. 출력이 1,000자로 잘리고 fallback 프로
 | [open-second-brain](https://github.com/itechmeat/open-second-brain) | 메타데이터만 확인 | 상세 평가 보류 |
 
 이름과 별 수만으로 통합 가능성이나 품질을 인증하지 않는다. 별 수의 시점별 기록은 [조사 기록](https://github.com/Arous/hivemind/wiki/Research-Log)에 있다.
+
+## DeerFlow: 선택적 실행·검토 계층
+
+2026-09-09 main 소스를 검토했다. 예약 작업 UI와 MCP로 ai-memory 기반의 큐레이션 실행을 보완할 수 있다. 기본 DeerMem은 사용자 범위의 지속적 사실을 추출하며 프로젝트 한정 요약은 거부한다. 독립적인 프로젝트 지식 합성 엔진이나 Hindsight 대체재로 추천하지 않는다. 초기에는 내장 메모리를 끄고 companion에 제한된 MCP로 연결하는 제안이다. [상세 분석·설계·고정 SHA 출처](https://github.com/Arous/hivemind/wiki/DeerFlow-Integration)

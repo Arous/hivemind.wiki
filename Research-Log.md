@@ -1,11 +1,11 @@
 # 조사 기록과 유지 규칙
 
-기준일: **2026-09-09** · 상태: **초기 조사 문서 게시**
+기준일: **2026-09-09** · 상태: **초기 조사 및 DeerFlow 통합 검토 게시**
 
 ## 조사 범위와 근거 수준
 
 이 기록은 프로젝트 기억과 자동 지식 갱신을 조사한 세션의 요구사항, 사실, 출처와 판단을 정리한 것이다.
-이번 문서 작성에서 새로운 광범위 조사, 설치, 런타임 검증을 추가하지 않았다.
+초기 문서화 이후 DeerFlow의 메모리·예약 실행·MCP·ACP·UI 소스를 추가로 검토했다. 설치와 런타임 검증은 하지 않았다.
 공식 문서·저장소 소스, README 수준 검토, 메타데이터만 본 후보를 구분한다.
 로컬 vault는 읽기 전용으로 조사되었으며 비공개 원문은 공개 문서에 복사하지 않는다.
 
@@ -13,6 +13,7 @@
 | --- | --- |
 | ai-memory | v2.1.1, 2026-09-08 릴리스 |
 | ECC | SHA `5064474d4d762dc9640234a41617cccb79185cec` |
+| DeerFlow | SHA `05432f4b437fc5413008d571a4ac138668558418`, main manifest 2.1.0 |
 | 별 수 | 2026-09-09 GitHub REST `stargazers_count` 조회 스냅샷 |
 | 기타 문서·main 소스 | 조사 시점 내용, 이후 변경 가능 |
 | 로컬 설치 스킬 | planning-with-files 3.12.1, 당시 upstream 3.17 계열과 차이 |
@@ -33,13 +34,14 @@
 ## GitHub 인기도 스냅샷
 
 다음 값은 **2026-09-09**에 조회한 REST `stargazers_count` 기록이다.
-현재 실시간 수치나 품질 평가가 아니며, 이 문서 작성 과정에서 다시 조회한 값도 아니다.
+현재 실시간 수치나 품질 평가가 아니다. 기존 수치는 초기 조사 기록이며 DeerFlow는 추가 검토 시 조회했다.
 저장소 링크는 후보의 1차 출처다. 초기 다섯 후보와 Basic Memory·claude-mem에는 이 조사에서 보존한 측정값이 없어 공란으로 남겼다.
 
 | 저장소 | 별 수 |
 | --- | ---: |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | 253,959 |
 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 243,343 |
+| [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | 82,099 |
 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | 64,913 |
 | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | 48,038 |
 | [volcengine/OpenViking](https://github.com/volcengine/OpenViking) | 36,051 |
@@ -108,3 +110,11 @@
 | 2026-09-09 | 조사 스냅샷, ai-memory 기반 결정, Hindsight 추천, 후보 비교, Obsidian 제안, 검증 계획을 7개 페이지와 사이드바로 작성 | 7개 페이지·사이드바·도식 2개 게시 |
 
 문서 본문과 유지 지침 초안 작성은 설치된 Codex CLI의 `gpt-6-astra`, 추론 `low`에 위임했다. 내장 위임 도구의 세션 한도 때문에 CLI 경로를 사용했으며, 최종 검토·도식·게시를 이어서 수행했다.
+
+### 2026-09-09: DeerFlow 통합 검토
+
+[고정 소스](https://github.com/bytedance/deer-flow/tree/05432f4b437fc5413008d571a4ac138668558418)를 기준으로 메모리 구현과 관련 테스트, 예약 작업, 확장 계약, MCP, ACP, UI를 조사했다. 메모리 검토는 설치된 Codex CLI의 `gpt-6-astra`, 추론 `low`에 위임하고 통합 경로와 최종 문서를 함께 검토했다.
+
+DeerFlow는 선택적 실행·검토 계층으로 제안한다. 기본 DeerMem은 프로젝트 한정 지식을 자동 추출에서 제외하며, 메모리 UI도 ai-memory용으로 바로 호환되지 않는다. Hindsight 교체나 사용자 채택으로 기록하지 않는다. 초기 메모리 OFF·companion MCP 연결과 독립적인 기본 갱신 경로를 설계했다.
+
+[DeerFlow 통합 검토](https://github.com/Arous/hivemind/wiki/DeerFlow-Integration)와 diagram-design 도식 1개(HTML·PNG)를 추가하고 홈·결정·구성·후보·검증·목차를 함께 갱신했다. 소스 경로와 문서 링크, 도식 렌더링을 확인했다. 실제 설치·통합 구현·런타임 시험은 수행하지 않았다.

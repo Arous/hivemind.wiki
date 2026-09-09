@@ -14,6 +14,7 @@
 | Hindsight | 추천, 미검증 | 관찰 통합과 현재 지식 페이지 갱신을 보완할 후보 |
 | ai-memory–Hindsight 연결 | 별도 구현 필요 | 공식 연결을 확인하지 못했으며 구현하지 않음 |
 | ECC Continuous Learning v2 | 선택적 후보 | 반복되는 작업 절차 학습이 필요할 때 검토 |
+| DeerFlow | 조건부 후보, 미검증 | 예약 검토·실행 이력 UI. 기억 기반 교체는 추천하지 않음 |
 | Obsidian | 읽기 전용 미러 제안 | 사람이 현재 지식과 근거를 검토하는 창구 |
 | LLM·개인정보·예산·다중 기기 | 미결정 | 실제 배포 전에 정할 운영 조건 |
 
@@ -50,6 +51,7 @@ Hindsight의 Knowledge Pages는 관련 관찰이 바뀌면 현재 설명을 증�
 | [기반 도구](https://github.com/Arous/hivemind/wiki/Baseline-Tools) | 최초 다섯 후보와 ai-memory의 정확한 범위 |
 | [지식 진화 후보](https://github.com/Arous/hivemind/wiki/Evolution-Tools) | Hindsight, ECC, 대안과 얕게 조사한 후보 |
 | [구성과 Obsidian](https://github.com/Arous/hivemind/wiki/Architecture-and-Obsidian) | 제안 연결, 데이터 경계, 읽기 미러 |
+| [DeerFlow 통합 검토](https://github.com/Arous/hivemind/wiki/DeerFlow-Integration) | 소스 분석, 내장 메모리 한계, 최소 MCP 통합안 |
 | [검증 계획](https://github.com/Arous/hivemind/wiki/Validation) | 정정·삭제·격리·한국어 검색 검증 조건 |
 | [조사 기록](https://github.com/Arous/hivemind/wiki/Research-Log) | 조사 범위, 별 수, 정정 사항, 유지 규칙 |
 

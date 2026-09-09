@@ -65,6 +65,10 @@ ECC의 ai-memory 관련 연구 언급은 영감과 비교의 근거이지, 연�
 서버와 사람이 같은 런타임 파일을 동시에 편집하는 구조는 별도로 설계해야 한다.
 ai-memory 런타임 수정에는 공개 쓰기 경로를 사용한다. [사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
 
+## 조건부 제안: DeerFlow는 실행과 검토를 보완
+
+예약 연구·실행 이력·산출물 UI가 필요할 때만 선택적으로 추가한다. 기본 기억 갱신은 독립 companion에 두고, 초기 DeerFlow 메모리는 끄는 제안이다. DeerMem의 사용자 프로필 추출을 프로젝트 지식 갱신과 동일시하지 않는다. 사용자 채택 결정이나 설치 완료가 아니다. [소스 근거와 통합안](https://github.com/Arous/hivemind/wiki/DeerFlow-Integration)
+
 ## 아직 정하지 않은 조건
 
 | 미결정 항목 | 결정할 내용 |
