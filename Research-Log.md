@@ -169,3 +169,5 @@ Wiki 기준 커밋 `4fb27203474f8e88ae4b48b33bbcd86abd9dbd63`의 본문 9개와 
 ai-memory v2.1.1 commit `f616c764baef85eb3a9d8743ba33832726fb7260`를 보조 에이전트가 읽기 전용 재검토했다. native spool 제한(실패 8회·7일·10,000개), session ID namespace 공백, compaction/수동 쓰기 경로, raw token 쓰기 권한·상태/branch 검색 필터 부재를 확인했다. 고정 소스 링크는 최종 설계의 공개 기능 표에 모았다. Git objects·commit message와 기존 backup까지 지우는 공개 경로는 확인하지 못해 완전 삭제 운영 관문으로 남겼다. 사용자 정책을 우회하여 런타임 파일을 직접 수정하지 않는다.
 
 기존 SQLite 전체 파생 인덱스 설명을 정정했다. [공식 복구 문서](https://github.com/akitaonrails/ai-memory/blob/f616c764baef85eb3a9d8743ba33832726fb7260/docs/lifecycle-ops.md#L765)에 DB 전용 상태가 있어 전체 DB 백업을 포함한다. 최종 문서 검토에서 삭제 중 publishing의 sequence 재확인과 별도 삭제 사본 내구성 확인 후 접수 성공 조건도 보완했다. 신규 메모리 엔진 설치·실제 세션 열람/추출·LLM 호출·실행 시험은 하지 않았다.
+
+게시 검증: Wiki commit `0cfe0b9` 게시 후 최종 설계의 표 10개·구성 이미지·목차 앵커와 관련 페이지 본문을 브라우저/HTTP로 확인했다. 내부 Wiki 링크·자산 95개에 누락이 없었고 최종 설계의 외부 1차 출처 10개는 HTTP 200을 확인했다. 도식 두 개의 self-check·화면 내 텍스트 경계·PNG 가독성을 확인했다. 웹 검색 도구에서 lifecycle 문서는 cache miss였지만 고정 소스 Git checkout과 직접 HTTP 접근으로 확인했다. 이는 문서 검증이며 런타임 기억의 성공률·복구 성능 검증이 아니다.
