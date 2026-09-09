@@ -1,8 +1,8 @@
 # Hindsight 단독의 명시적 삭제·재구축
 
-2026-09-09 · **Q20 제안·미채택·미실행**. 단독 엔진은 확정됐으나 삭제의 운영 절충은 결정 전이다. Q17은 ai-memory 전용이므로 재사용하지 않는다.
+2026-09-09 · **Q20 사용자 확정·미구현·미실행**. 사용자는 재추출 비용·경험 검색 중단·필요 시 공유 worker 일시 정지를 수용했다. Q17은 ai-memory 전용이므로 재사용하지 않는다.
 
-## 추천 경로
+## 확정 경로
 
 일반 정정은 현재본과 근거 갱신으로 처리한다. **명시적 forget에만 영향 프로젝트 bank를 제거하고 살아남은 정제 근거로 새 generation을 재구축**한다. 다른 프로젝트의 기억을 지우지 않는다. 복잡한 파생 관계별 부분 삭제보다 구현 범위를 줄이지만 재추출 비용과 해당 프로젝트 경험 검색 중단을 수용해야 한다.
 
@@ -20,7 +20,7 @@
 
 [취소](https://github.com/vectorize-io/hindsight/blob/1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1/hindsight-api-slim/hindsight_api/api/http.py#L7535) · [terminal 삭제](https://github.com/vectorize-io/hindsight/blob/1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1/hindsight-api-slim/hindsight_api/api/http.py#L7602) · [bank 삭제 구현](https://github.com/vectorize-io/hindsight/blob/1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1/hindsight-api-slim/hindsight_api/engine/memory_engine.py#L10141) · [취소의 협력적 동작](https://github.com/vectorize-io/hindsight/blob/1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1/hindsight-docs/docs/developer/api/operations.mdx#L179).
 
-## 제안 절차
+## 삭제 절차
 
 1. 중앙과 별도 사본에 내용 없는 tombstone을 내구성 있게 기록하고 project deletion_epoch를 올린다. 원장 쓰기와 old-generation 경로 차단을 묶는다. 관련 snapshot·검색·늦은 후보·재수집을 즉시 차단한다.
 2. 생존 정제 근거의 목록·hash·삭제 제외 결과를 확인한다. 관련 프로젝트의 신규 엔진 작업을 중지하고 old bank operations를 전부 열거해 취소 요청한다. cancelled만으로 종료를 판정하지 않는다.
@@ -34,6 +34,6 @@
 
 이는 논리적 데이터 제거·사본 보존 정책이며 DB 페이지/WAL의 포렌식 복구 불가능성을 보장하는 secure erase가 아니다. raw backend 자격증명을 native client에 주면 old bank를 재생성할 수 있으므로 중앙 경유·접근 제한은 필수다. 등록된 삭제 대상의 본문을 tombstone에 남기지 않는다.
 
-## 수용할 절충
+## 수용한 절충
 
-Q20은 프로젝트 단위 재추출 비용, 영향 프로젝트의 경험 검색 중단, 필요할 때 공유 worker 정지로 인한 다른 프로젝트 합성의 일시 중단을 허용할지에 관한 설계 결정이다. 거부 시 선택 삭제의 원본·관찰·history·operation·파일 전체 관계 추적과 동시성 정리를 설계해야 한다. 실행 승인이 아니다.
+Q20에서 프로젝트 단위 재추출 비용, 영향 프로젝트의 경험 검색 중단, 필요할 때 공유 worker 정지로 인한 다른 프로젝트 합성의 일시 중단을 수용했다. 선택 삭제로 전체 파생 관계를 추적하는 대안은 현재 설계에서 제외한다. 지금 삭제·재구축을 실행하는 승인이 아니다.

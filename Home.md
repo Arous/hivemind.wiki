@@ -13,8 +13,8 @@
 | 기억 엔진 | Hindsight 단독 확정 |
 | 사용자·범위 | 1인·여러 Ubuntu, 프로젝트 한정, upstream/fork 같은 프로젝트 |
 | 중앙 프로그램 | 정제 근거·검증·정정·삭제·비용 통제 유지 |
-| 채택한 현재 지식 | 본문 snapshot 보존 제안 Q19 대기 |
-| 명시적 삭제 | 영향 프로젝트 bank 재구축 제안 Q20 대기 |
+| 채택한 현재 지식 | 본문·revision·근거 snapshot 보존 확정(Q19) |
+| 명시적 삭제 | 영향 프로젝트 bank 세대 재구축 확정(Q20) |
 | 여러 에이전트 | 공식 hooks/plugins 확인, tool 결과 수집·호환 시험 필요 |
 | Obsidian | 선택적 읽기 미러 |
 | 개발·검토 자동화 | 최종 목적. 현재 설계 단계이며 실행기·자율 범위 미정 |
@@ -29,7 +29,7 @@
 - [상세 설계](https://github.com/Arous/hivemind/wiki/Final-Design)
 - [구성과 읽기 미러](https://github.com/Arous/hivemind/wiki/Architecture-and-Obsidian)
 - [과거 세션 승격](https://github.com/Arous/hivemind/wiki/Historical-Session-Promotion)
-- [Hindsight 삭제·재구축 제안](https://github.com/Arous/hivemind/wiki/Hindsight-Deletion-and-Rebuild)
+- [Hindsight 삭제·재구축](https://github.com/Arous/hivemind/wiki/Hindsight-Deletion-and-Rebuild)
 - [다중 에이전트 지원과 제한](https://github.com/Arous/hivemind/wiki/Hindsight-Multi-Agent-Support)
 - [검증 계획](https://github.com/Arous/hivemind/wiki/Validation)
 - [용어집](https://github.com/Arous/hivemind/wiki/CONTEXT)

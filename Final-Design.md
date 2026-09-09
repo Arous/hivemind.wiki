@@ -14,21 +14,21 @@ Claude Code·Codex CLI·OpenCode의 과거/신규 프로젝트 근거를 여러 
 
 ![Hindsight 단독 중앙 기억 구성](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture.png)
 
-[diagram-design HTML 원본](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture.html). 실선은 확정된 책임 경계, 점선의 채택본 저장은 Q19 제안이며 모두 미구현이다.
+[diagram-design HTML 원본](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/memory-architecture.html). 실선은 확정된 책임 경계다. 채택본 저장(Q19)도 확정됐으며 모두 미구현이다.
 
 | 구성 | 책임 | 저장/접근 경계 |
 | --- | --- | --- |
 | 기기 수집기 | 프로젝트 확인·정제·원문/도구 결과 읽기·재전송 | 원문과 pending은 기기. 다른 프로젝트 또는 불명확한 원문 전송 금지 |
 | 중앙 companion | 인증·프로젝트 등록·정제 근거·job·비용·삭제·검증 | 기존 제어용 SQLite. API와 직렬 worker는 한 프로그램의 책임 |
 | Hindsight | retain·world/experience·관찰 통합·정신모델·recall/reflect | PostgreSQL과 공개 API. 모델은 자체 기억 도구만 사용하며 임의 shell/개발 권한 없음 |
-| 채택본 보존(Q19) | 검증된 현재 본문·revision·근거·적용 조건 | companion SQLite에 본문 snapshot 추가 제안. 별도 임베딩·벡터DB 없음 |
+| 채택본 보존(Q19) | 검증된 현재 본문·revision·근거·적용 조건 | companion SQLite에 본문 snapshot 보존. 별도 임베딩·벡터DB 없음 |
 | 개발·검토 에이전트 | 현재 지식과 경험을 사용하고 실제 코드·시험을 확인 | 제한된 중앙 조회/제출 창구. Hindsight admin 권한 직접 제공하지 않음 |
 
 단독은 기억 엔진 하나라는 뜻이다. 정제 근거·제어 원장·채택본도 영속 데이터이며 백업·삭제 대상이다. ai-memory를 이름만 바꿔 새로 구현하지 않는다. 기억 탐색·합성은 Hindsight를 재사용한다.
 
 ## 프로젝트 정체성과 적용 조건
 
-`workspace_id/project_id`는 서버가 발급·등록하는 고정 ID다. bank ID는 서버가 정하고 클라이언트 입력을 그대로 사용하지 않는다. 제안 물리 이름은 `hm-<project_uuid>-g<generation>`이며 workspace/project→bank 대응을 원장에 둔다. generation은 삭제 재구축과 이전 결과 차단용이며 Q20과 함께 확정한다.
+`workspace_id/project_id`는 서버가 발급·등록하는 고정 ID다. bank ID는 서버가 정하고 클라이언트 입력을 그대로 사용하지 않는다. 제안 물리 이름은 `hm-<project_uuid>-g<generation>`이며 workspace/project→bank 대응을 원장에 둔다. generation은 Q20에서 확정한 삭제 재구축과 이전 결과 차단용이다.
 
 upstream과 등록된 fork는 같은 project ID를 공유한다. 각 repository·branch·검증 commit/버전은 별도 적용 조건이다. 동명 폴더·remote 이름만으로 합치지 않고 과거 alias의 유효 시점도 확인한다. 혼합 세션은 근거 구간별 분리한다. 기본 gitProject basename 라우팅을 현재 권한 경계로 사용하지 않는다.
 
@@ -70,7 +70,7 @@ Hindsight coding-agents 0.5.2의 adapters를 재사용 후보로 삼지만 기�
 
 Hindsight는 retain→관찰 통합→필요한 정신모델 생성/갱신을 담당한다. 별도 LLM extractor를 앞에 중복 설치하지 않는다. 초기에는 companion이 처리 시작을 통제하고 자동 consolidation/refresh는 명시적인 job 경로와 비용 통제를 통과하도록 구성한다. Hindsight 내부 결과는 candidate이며 즉시 확정 현재본이 아니다.
 
-Q19 제안: 검증된 본문을 companion SQLite에 snapshot으로 보존한다. Hindsight의 공개 정신모델 update는 임의 content를 받지 않으므로 검증한 문장을 그대로 써넣는 API로 가정하지 않는다. [공개 요청 schema](https://github.com/vectorize-io/hindsight/blob/1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1/hindsight-api-slim/hindsight_api/api/http.py#L3359).
+Q19 확정: 검증된 본문을 companion SQLite에 snapshot으로 보존한다. Hindsight의 공개 정신모델 update는 임의 content를 받지 않으므로 검증한 문장을 그대로 써넣는 API로 가정하지 않는다. [공개 요청 schema](https://github.com/vectorize-io/hindsight/blob/1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1/hindsight-api-slim/hindsight_api/api/http.py#L3359).
 
 채택 시 expected_current_revision, evidence revision, project deletion_epoch, bank_generation을 확인한다. 같은 논리 key의 활성화는 SQLite 트랜잭션 안에서 기존 revision과 비교해 교체한다. 달라졌으면 다시 대조하며 늦은 결과로 덮어쓰지 않는다. 본문·hash·근거와 상태를 함께 commit한다. 다중 주제 정정은 영향 대상을 같은 트랜잭션으로 전환하거나 완료까지 비노출한다.
 
@@ -92,7 +92,7 @@ Q19 제안: 검증된 본문을 companion SQLite에 snapshot으로 보존한다.
 
 원문 자연 만료는 source unavailable 표시와 함께 검증된 기억을 유지한다. 명시적 forget은 삭제 원장을 기록하고 query/read/재전송/작업 완료 결과에서 즉시 차단한다. 삭제 요청 접수 성공은 중앙과 별도 삭제 사본의 내구성 확인 뒤 반환한다.
 
-Q20 제안은 영향 프로젝트의 Hindsight bank를 정리하고 삭제되지 않은 정제 근거로 재구축하는 방식이다. 전체 프로젝트 데이터를 한 서버에서 모두 reset하는 ai-memory 절차를 재사용하지 않는다. 다른 프로젝트의 현재본 조회는 유지하고 영향 프로젝트의 경험 검색·정신모델 갱신은 완료까지 중단한다. 같은 bank 이름 재사용 대신 generation을 올려 과거 비동기 결과가 새 데이터에 합쳐지지 않도록 한다.
+Q20에서 확정한 방식은 영향 프로젝트의 Hindsight bank를 정리하고 삭제되지 않은 정제 근거로 재구축하는 방식이다. 전체 프로젝트 데이터를 한 서버에서 모두 reset하는 ai-memory 절차를 재사용하지 않는다. 다른 프로젝트의 현재본 조회는 유지하고 영향 프로젝트의 경험 검색·정신모델 갱신은 완료까지 중단한다. 같은 bank 이름 재사용 대신 generation을 올려 과거 비동기 결과가 새 데이터에 합쳐지지 않도록 한다.
 
 재구축은 source 근거에서 world/experience·관찰·정신모델을 다시 생성하므로 모델 호출 비용과 내용 변동이 있다. Q19 채택본은 삭제 영향·근거 부족을 먼저 판정해 유효한 것만 유지한다. old bank를 숨기는 것만으로 삭제 완료라고 하지 않는다. [공개 삭제·재구축 절차](https://github.com/Arous/hivemind/wiki/Hindsight-Deletion-and-Rebuild)에 operation 취소와 terminal payload 정리, worker 정지, old bank 제거, 새 generation 재입력을 구체화했다. 취소는 협력적이므로 종료 장벽으로 사용하지 않는다. 필요 시 공유 worker 정지로 다른 프로젝트 합성에도 잠시 영향이 있고 현재본 조회는 유지한다.
 
@@ -143,6 +143,8 @@ Hindsight의 추출·통합·refresh·reflect·embedding 호출 모두 비용 �
 
 확정: Hindsight 단독, 여러 Ubuntu·세 에이전트, 프로젝트 경계, 중앙 현재본 통제, 기존 자동 반영·보존·품질 정책.
 
-이번 결정 frontier: **Q19 채택본을 companion에 본문 snapshot으로 보존할지**, **Q20 명시적 삭제 때 영향 프로젝트의 bank 재구축과 중단·재추출 비용을 수용할지**. 두 선택은 서로 의존하지 않는다. Q19가 채택되지 않으면 현재본의 정확한 본문 보존 대안을 정하고, Q20이 채택되지 않으면 선택 삭제의 전체 파생/이력 정리 계약을 정한다.
+Q19 확정: companion에 검증된 현재 본문·revision·근거 snapshot을 보존한다. Q20 확정: 명시적 삭제 시 영향 프로젝트 bank를 새 generation으로 재구축하며 중단·재추출 비용과 필요한 공유 worker 일시 정지를 수용한다.
+
+다음 사용자 결정은 Q21의 공통/분기 전용 기억 적용 정책이다. 추천은 공통 기억을 상속하되 명시된 repository·branch 조건의 기억은 해당 범위에서만 적용하고, 범위가 불명확하거나 충돌하면 보류하는 것이다. 한 fork의 경험을 자동으로 프로젝트 공통 규칙으로 승격하지 않는다. 아직 미확정이며 물리 observation scope/API 계약의 구현 가능성 검토와 구별한다.
 
 후속: 적용 조건별 observation scope, 구체 HTTP/MCP schema·에러, reader/이벤트별 adapter, 제공자 비용 경계, 언어·실행 단위·백업/복구 절차를 작성한다. engine 선택이 끝났다고 현재 문서를 최종 설계로 부르지 않는다. 구현은 시작하지 않는다.

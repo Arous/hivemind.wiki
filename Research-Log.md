@@ -218,3 +218,12 @@ ai-memory pin `f616c764baef85eb3a9d8743ba33832726fb7260`의 managed workstreams�
 Home, Requirements-and-Decisions, Final-Design, Architecture-and-Obsidian, Historical-Session-Promotion, Validation 및 현재 도식을 단독 엔진 기준으로 갱신했다. 이전 상세 설계는 Pre-Hindsight-Only 페이지와 hybrid-archive HTML/PNG로 보존하고 비교 문서에 현재 상태를 표시했다. Q19 채택본 snapshot과 Q20 프로젝트 bank 세대 재구축은 추천이며 아직 사용자 확정이 아니다.
 
 삭제 조사 기준은 Hindsight commit `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`(API manifest 0.9.2)이다. 작업 취소는 cooperative cancellation이며 종료 장벽이 아니다. Bank 삭제의 SQL cascade와 별도 export blob 정리는 구분해야 한다. 문서 단위 삭제만으로 모든 정신모델·이력·작업 payload 삭제를 보장하지 않는다. 정확한 경로와 1차 소스는 [Hindsight-Deletion-and-Rebuild](https://github.com/Arous/hivemind/wiki/Hindsight-Deletion-and-Rebuild)에 기록했다. 이는 소스 검토 결과이며 삭제 실행 검증 결과가 아니다.
+
+
+## 2026-09-09 — Q19·Q20 확정
+
+사용자가 “19-예 20-예”로 답했다. 검증된 현재 기억 본문·revision·근거를 companion SQLite에 보존하고, 명시적 삭제 시 영향 프로젝트 bank를 새 세대로 재구축한다. 재추출 비용·해당 경험 검색 중단·필요 시 공유 worker 일시 정지를 수용했다. 일반 정정은 bank 재구축 없이 처리한다. 기존 Q19/Q20 대기 기록은 당시 이력이며 현재 상태는 확정이다.
+
+현재 설계·요구사항·Home·구성·삭제 절차·검증 계획·도식 HTML/PNG를 갱신했다. 신규 제품 사실 조사는 없으며 기존 Hindsight 소스 pin `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`을 유지한다. 구현·설치·삭제·모델 호출·런타임 검증은 수행하지 않았다.
+
+다음 질문 Q21: 같은 프로젝트의 공통 기억은 상속하되 fork/branch 전용 기억은 명시된 조건에서만 적용하고, 범위 불명·충돌은 보류하며 자동 공통 승격은 하지 않는 정책을 추천한다. Q21은 아직 미확정이다.
