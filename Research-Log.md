@@ -93,7 +93,7 @@
 - ECC confidence decay의 실행 observer/CLI 동작은 검증되지 않았다.
 - 한국어 recall, 프로젝트 격리, 에이전트 전환, 중복·실패 재시도는 시험하지 않았다.
 - gbrain은 README만, ReMe와 open-second-brain은 메타데이터만 봤다.
-- LLM 제공자·개인정보·예산·다중 기기·UI 편집 범위는 미결정이다.
+- 외부 전송 범위·여러 Ubuntu 공유·비용 상한 정책은 1차 설계 인터뷰에서 일부 확정했다. 제공자·보존/삭제·비용 금액·사용자/서버 구성·UI 편집은 미정이다.
 
 ## 변경 시 유지 규칙
 
@@ -145,3 +145,8 @@ ai-memory 기능 조사는 Codex CLI의 `gpt-6-astra`, 추론 `low`에 위임하
 Wiki 기준 커밋 `4fb27203474f8e88ae4b48b33bbcd86abd9dbd63`의 본문 9개와 목차를 검토하고 [최종 설계 검토 초안](https://github.com/Arous/hivemind/wiki/Final-Design), [용어집](https://github.com/Arous/hivemind/wiki/CONTEXT)을 작성했다. 페이지별 보완점, writer 경합, 보존 만료와 명시적 삭제, 적용 범위별 현재 지식, 조회 계약과 결정 트리를 기록했다. 기반·후보·DeerFlow 문서의 사실 검토는 보조 에이전트에 위임했다.
 
 첫 라운드의 범위·외부 전송·사용자/기기·예산은 사용자 답변 대기다. 기존 ai-memory 채택과 프로젝트 한정 요구를 유지하며 새 도구 채택을 확정하지 않았다. Hindsight 공식 [페이지 API](https://hindsight.vectorize.io/developer/api/knowledge-pages)의 삭제 stale 공백과 태그 필터, [ai-memory v2.1.1 usage](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)의 공개 경계는 문서로 재확인했다. 새 설치·구현·실제 세션 추출·런타임 검증은 하지 않았다. 도식은 기존 제안 구성을 유지하므로 수정하지 않았다.
+
+
+### 2026-09-09: 최종 설계 1차 답변 반영
+
+사용자가 전체 기억 흐름, 허용 프로젝트의 정제 발췌 외부 전송, 초기/월간 비용 상한 분리 정책에 동의했다. 단일 Mac 추천 대신 **여러 Ubuntu 공유**를 요구했다. 금액과 사용자 수, 중앙 서버 및 별도 서비스 운영 허용 여부는 답변에서 확정되지 않아 미정으로 남겼다. [최종 설계](https://github.com/Arous/hivemind/wiki/Final-Design)·요구사항·Home을 갱신하고 2차 질문을 기록했다. 기존 Mac 조사와 도식은 과거 제안이며 Ubuntu 배포 검증으로 해석하지 않는다. 이번 변경은 사용자 답변 기록이고 신규 제품 조사·구현·실행 시험은 없다.

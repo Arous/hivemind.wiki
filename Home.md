@@ -17,7 +17,7 @@
 | 과거 세션 승격 | 프로젝트 한정 요구 확정 | 출처 검증 후 장기기억으로 선별 승격. 구현 전 |
 | DeerFlow | 조건부 후보, 미검증 | 예약 검토·실행 이력 UI. 기억 기반 교체는 추천하지 않음 |
 | Obsidian | 읽기 전용 미러 제안 | 사람이 현재 지식과 근거를 검토하는 창구 |
-| LLM·개인정보·예산·다중 기기 | 미결정 | 실제 배포 전에 정할 운영 조건 |
+| 운영 요구 | 일부 확정 | 여러 Ubuntu 공유, 허용 프로젝트 정제 발췌의 외부 전송, 비용 상한 정책. 금액·사용자·서버 구성은 미정 |
 
 ai-memory는 Git Markdown 위키를 원본으로 두고 SQLite를 파생 인덱스로 쓰며, Claude/Codex/OpenCode의 네이티브 캡처와 MCP를 제공한다. 평가 기준은 2026-09-08에 릴리스된 v2.1.1이다. [릴리스](https://github.com/akitaonrails/ai-memory/releases/tag/v2.1.1) · [지원 표](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/support-matrix.md)
 
