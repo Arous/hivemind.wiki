@@ -138,3 +138,7 @@ OpenCode는 부분 지원이다. 출력이 1,000자로 잘리고 fallback 프로
 ## DeerFlow: 선택적 실행·검토 계층
 
 2026-09-09 main 소스를 검토했다. 예약 작업 UI와 MCP로 ai-memory 기반의 큐레이션 실행을 보완할 수 있다. 기본 DeerMem은 사용자 범위의 지속적 사실을 추출하며 프로젝트 한정 요약은 거부한다. 독립적인 프로젝트 지식 합성 엔진이나 Hindsight 대체재로 추천하지 않는다. 초기에는 내장 메모리를 끄고 companion에 제한된 MCP로 연결하는 제안이다. [상세 분석·설계·고정 SHA 출처](https://github.com/Arous/hivemind/wiki/DeerFlow-Integration)
+
+## 과거 세션 승격 보완 기술
+
+cass(1,119 stars)는 과거 세션 검색·내보내기, Agent Sessions(850)는 Mac 원문 탐색 UI 후보다. cm/cass-memory(435)는 이력 기반 규칙 추출 패턴을 제공하지만 새 규칙을 기본 global playbook에 쓰는 구현 때문에 프로젝트 한정 쓰기 경로로 그대로 채택하지 않는다. 별 수는 2026-09-09 조회값이며 설치·실행 시험은 하지 않았다. 기존 ai-memory 기능을 우선 재사용하는 안과 [고정 소스 근거](https://github.com/Arous/hivemind/wiki/Historical-Session-Promotion)를 함께 기록했다.

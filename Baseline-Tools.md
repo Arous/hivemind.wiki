@@ -88,3 +88,7 @@ Claude/Codex/pi/Hermes 수집은 네이티브로 지원한다. OpenCode는 MCP �
 성장·SEO·샤오홍슈 에이전트 워크플로다. `SOUL.md`는 안정적인 제품 지식, `memory/<model>/`은 날짜별 실행 근거, Skills는 절차를 담는다. [영문 README](https://github.com/tsingyuai/growth-lab/blob/main/README.en.md) · [메모리 안내](https://github.com/tsingyuai/growth-lab/blob/main/memory/README.md)
 
 사실·사용자 진술·가설을 구분하고 충돌을 보존하는 분류 원칙이 유용하다. 범용 상시 다중 에이전트 기억 런타임이나 기억 UI로 분류하지 않는다. [에이전트 지침](https://github.com/tsingyuai/growth-lab/blob/main/AGENTS.md)
+
+## ai-memory 과거 세션 가져오기 보충
+
+네이티브 managed workstream reader, 별도 generic importer, consolidation, 장기 페이지 쓰기는 서로 다른 기능이다. 단일 무실행 일괄 backfill·자동 승격 명령은 확인하지 못했다. 범용 importer는 메시지·용량 제한과 assistant/system 2,000바이트 잘림이 있어 원문 보존용으로 그대로 쓰지 않는다. 프로젝트 근거를 검증한 뒤 공개 쓰기 API로 선별 승격하는 구성을 제안한다. [고정 SHA 근거와 상세 비교](https://github.com/Arous/hivemind/wiki/Historical-Session-Promotion)

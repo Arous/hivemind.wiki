@@ -1,6 +1,6 @@
 # 조사 기록과 유지 규칙
 
-기준일: **2026-09-09** · 상태: **초기 조사 및 DeerFlow 통합 검토 게시**
+기준일: **2026-09-09** · 상태: **과거 세션의 프로젝트 한정 승격 설계까지 게시**
 
 ## 조사 범위와 근거 수준
 
@@ -35,7 +35,7 @@
 
 다음 값은 **2026-09-09**에 조회한 REST `stargazers_count` 기록이다.
 현재 실시간 수치나 품질 평가가 아니다. 기존 수치는 초기 조사 기록이며 DeerFlow는 추가 검토 시 조회했다.
-저장소 링크는 후보의 1차 출처다. 초기 다섯 후보와 Basic Memory·claude-mem에는 이 조사에서 보존한 측정값이 없어 공란으로 남겼다.
+저장소 링크는 후보의 1차 출처다. ai-memory·cass·Agent Sessions·cm은 과거 세션 추가 검토 때 측정했다. 그 밖의 최초 후보와 Basic Memory·claude-mem은 보존한 측정값이 없는 항목을 공란으로 남겼다.
 
 | 저장소 | 별 수 |
 | --- | ---: |
@@ -58,7 +58,10 @@
 | [langchain-ai/langmem](https://github.com/langchain-ai/langmem) | 1,652 |
 | [LilMGenius/paperthin](https://github.com/LilMGenius/paperthin) | 1,087 |
 | [itechmeat/open-second-brain](https://github.com/itechmeat/open-second-brain) | 395 |
-| [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory) | — |
+| [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory) | 6,159 |
+| [Dicklesworthstone/coding_agent_session_search](https://github.com/Dicklesworthstone/coding_agent_session_search) | 1,119 |
+| [jazzyalex/agent-sessions](https://github.com/jazzyalex/agent-sessions) | 850 |
+| [Dicklesworthstone/cass_memory_system](https://github.com/Dicklesworthstone/cass_memory_system) | 435 |
 | [othmanadi/planning-with-files](https://github.com/othmanadi/planning-with-files) | — |
 | [huggingface/funes](https://github.com/huggingface/funes) | — |
 | [upstash/context7](https://github.com/upstash/context7) | — |
@@ -118,3 +121,20 @@
 DeerFlow는 선택적 실행·검토 계층으로 제안한다. 기본 DeerMem은 프로젝트 한정 지식을 자동 추출에서 제외하며, 메모리 UI도 ai-memory용으로 바로 호환되지 않는다. Hindsight 교체나 사용자 채택으로 기록하지 않는다. 초기 메모리 OFF·companion MCP 연결과 독립적인 기본 갱신 경로를 설계했다.
 
 [DeerFlow 통합 검토](https://github.com/Arous/hivemind/wiki/DeerFlow-Integration)와 diagram-design 도식 1개(HTML·PNG)를 추가하고 홈·결정·구성·후보·검증·목차를 함께 갱신했다. 소스 경로와 문서 링크, 도식 렌더링을 확인했다. 실제 설치·통합 구현·런타임 시험은 수행하지 않았다.
+
+### 2026-09-09: 과거 세션의 프로젝트 장기기억 승격
+
+사용자가 Claude/Codex/OpenCode의 과거 세션에서 중요한 기억을 추출하고 **프로젝트 단위로만** 승격하는 구조를 요청했다. [새 설계 페이지](https://github.com/Arous/hivemind/wiki/Historical-Session-Promotion)에 기존 ai-memory 기능, cass·cm·Agent Sessions, 원본 읽기 계약, 프로젝트 격리, 출처·시각·중복·충돌 처리와 자동 운영을 정리했다. diagram-design 도식 1개와 관련 홈·결정·구성·후보·검증·DeerFlow·목차를 갱신했다.
+
+| 검토 소스 | 고정 SHA |
+| --- | --- |
+| ai-memory v2.1.1 | `f616c764baef85eb3a9d8743ba33832726fb7260` |
+| cass | `c74277eba766dab14e37fd8414a65c614cdfbae9` |
+| cm | `d339dbed0b15dc605340af4cb2bcf7c22e58da4a` |
+| Agent Sessions | `da13918e464bff774b0c3a69400fb4b4ea2bba45` |
+
+기억 승격은 공개 쓰기 API를 우선하고 전체 transcript replay는 선택적으로 제한한다. cm의 새 규칙 global 라우팅과 ai-memory 무범위 조회의 `_global` 합산을 프로젝트 한정 설계에서 제외했다. Codex의 기본 목록 필터와 실험적 페이지 조회, OpenCode sanitize export, Claude의 보존 공백도 기록했다.
+
+ai-memory 기능 조사는 Codex CLI의 `gpt-6-astra`, 추론 `low`에 위임하고, 별도 도구 소스와 최종 설계를 함께 검토했다. 로컬에서는 CLI help만 확인했다. 실제 세션 본문 열람·export·추출·장기기억 생성·런타임 설치는 하지 않았다.
+
+메인 저장소 AGENTS.md에도 과거 세션 승격의 프로젝트 한정 조건과 새 설계 참조를 추가했다. 문서 내부 링크와 고정 소스 경로, 도식 self-check·1200×800 렌더링을 확인했다. 공식 문서 두 곳은 일반 HEAD 요청이 403이어서 웹 조회 결과로 확인했다.

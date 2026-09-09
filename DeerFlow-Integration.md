@@ -141,3 +141,7 @@ scheduler:
 - MemoryManager/ACP를 나중에 추가하면 기존 MCP 검증과 별개로 캡처·주입·권한·파일 경계를 시험한다.
 
 모두 **미시험**이다. [전체 검증 계획](https://github.com/Arous/hivemind/wiki/Validation)과 함께 결과를 남긴다.
+
+## 후속 요구: 과거 세션 backfill
+
+[프로젝트 한정 과거 세션 승격](https://github.com/Arous/hivemind/wiki/Historical-Session-Promotion)을 같은 companion job으로 설계했다. DeerFlow는 선택적으로 이 job을 실행하고 진행·보류·실패를 보여준다. native 세션을 resume하거나 과거 명령을 재실행하지 않는다. 자체 DeerMem으로 프로젝트 지식을 추출하는 대안은 계속 추천하지 않는다.

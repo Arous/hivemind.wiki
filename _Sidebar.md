@@ -6,6 +6,7 @@
 - [지식 갱신 후보](https://github.com/Arous/hivemind/wiki/Evolution-Tools)
 - [구성과 Obsidian](https://github.com/Arous/hivemind/wiki/Architecture-and-Obsidian)
 - [DeerFlow 통합 검토](https://github.com/Arous/hivemind/wiki/DeerFlow-Integration)
+- [과거 세션 승격](https://github.com/Arous/hivemind/wiki/Historical-Session-Promotion)
 - [검증 계획](https://github.com/Arous/hivemind/wiki/Validation)
 - [조사 기록](https://github.com/Arous/hivemind/wiki/Research-Log)
 

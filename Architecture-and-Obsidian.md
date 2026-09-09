@@ -93,3 +93,13 @@ ai-memory 내장 개선에 예약 큐레이터 하나를 더하는 방식으로 
 claude-obsidian 등의 선별된 upkeep 패턴을 참고하되, 예약 실행과 의미적 충돌 해결은 별도로 구현해야 한다. [Wiki ingest](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki-ingest/SKILL.md) · [ai-memory 자동 개선](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/auto-improvement-loop.md)
 
 Hindsight가 추가 운영 비용을 정당화하는지는 [검증 계획](https://github.com/Arous/hivemind/wiki/Validation)의 동일한 시나리오로 판단한다.
+
+## 과거 세션 입력 경로
+
+실시간 캡처 앞에 별도 메모리 플랫폼을 두지 않고, 기존 companion에 과거 세션 읽기·프로젝트 매핑·후보 추출을 추가하는 제안이다. 읽기부터 쓰기·검색까지 명시적 workspace/project를 유지한다. 전체 대화 재생 대신 검증한 지식만 공개 API로 반영하며 실시간 캡처와 출처 원장을 공유한다.
+
+![과거 세션 승격 제안](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/historical-promotion.png)
+
+[상세 설계·기술 근거](https://github.com/Arous/hivemind/wiki/Historical-Session-Promotion) · [diagram-design HTML 원본](https://raw.githubusercontent.com/wiki/Arous/hivemind/assets/historical-promotion.html)
+
+Obsidian에는 프로젝트별 현재 지식·출처·보류 목록을 읽기 미러로 제공하는 안이다. 실제 세션 추출·미러는 미구현이다.
