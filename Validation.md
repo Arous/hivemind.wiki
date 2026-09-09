@@ -8,6 +8,7 @@
 | 실제 근거 | tool output/exit code 보존, tail 잘림·중단·손실 표기, assistant 성공 주장과 구별 |
 | 범위 | 여러 Ubuntu·같은 basename 다른 repo·등록 upstream/fork·branch·과거 alias·혼합 세션 |
 | 중복/단절 | ACK 유실·재전송·오래된 pending·복제 원문·디스크 한도·재연결 시 삭제 우선 |
+| fork·branch 공유(Q21) | 다른 fork·branch의 관련 기억이 기본 검색·합성에서 배제되지 않음, 출처·검증 commit 보존, 다른 분기 성공을 현재 성공으로 오인하지 않음, 충돌 자동 덮어쓰기 없음 |
 | 현재본(Q19) | 후보/채택 분리, 원자적 revision 교체, 늦은 정정/삭제 epoch, hash/근거 일치 |
 | 삭제(Q20) | 협력적 취소 이후 실제 worker 종료, operation payload/export·bank history·snapshot·미러·offline·backup |
 | 복구 | Hindsight+companion checkpoint, 최신 삭제 원장 먼저, 과거 backup 검색 격리, old generation 재사용 금지 |

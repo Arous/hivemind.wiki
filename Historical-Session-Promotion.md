@@ -7,7 +7,7 @@
 | 단계 | 계약 |
 | --- | --- |
 | Inventory | 기기·agent·버전별 전체 목록·페이지네이션. 발견·미지원·누락·제외 수 기록 |
-| Scope | 당시 작업 경로와 등록 alias/유효 시점 확인. upstream/fork는 동일 프로젝트·별도 조건 |
+| Scope | 당시 작업 경로와 등록 alias/유효 시점 확인. upstream/fork는 동일 프로젝트. fork·branch 기억도 함께 활용하며 출처·검증 조건 보존(Q21) |
 | Read | read-only adapter. resume·과거 명령 실행·원본 schema migration 금지 |
 | Evidence | 정제 발췌·실제 actor·command/result/exit code·commit·시각·손실 보존 |
 | Pending | 로컬 내구성 기록 후 전송. 삭제 원장 먼저 동기화. ACK 유실 재시도 |

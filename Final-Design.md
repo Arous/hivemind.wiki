@@ -30,9 +30,11 @@ Claude Code·Codex CLI·OpenCode의 과거/신규 프로젝트 근거를 여러 
 
 `workspace_id/project_id`는 서버가 발급·등록하는 고정 ID다. bank ID는 서버가 정하고 클라이언트 입력을 그대로 사용하지 않는다. 제안 물리 이름은 `hm-<project_uuid>-g<generation>`이며 workspace/project→bank 대응을 원장에 둔다. generation은 Q20에서 확정한 삭제 재구축과 이전 결과 차단용이다.
 
-upstream과 등록된 fork는 같은 project ID를 공유한다. 각 repository·branch·검증 commit/버전은 별도 적용 조건이다. 동명 폴더·remote 이름만으로 합치지 않고 과거 alias의 유효 시점도 확인한다. 혼합 세션은 근거 구간별 분리한다. 기본 gitProject basename 라우팅을 현재 권한 경계로 사용하지 않는다.
+upstream과 등록된 fork는 같은 project ID를 공유한다. 각 repository·branch·검증 commit/버전은 출처와 검증 조건으로 보존한다. Q21에 따라 같은 프로젝트의 fork·branch 기억을 함께 적용하며 branch 불일치만으로 조회에서 제외하지 않는다. 동명 폴더·remote 이름만으로 합치지 않고 과거 alias의 유효 시점도 확인한다. 혼합 세션은 근거 구간별 분리한다. 기본 gitProject basename 라우팅을 현재 권한 경계로 사용하지 않는다.
 
-하나의 bank 안에서도 fork 전용 근거를 전체 프로젝트의 일반 규칙으로 합성하면 안 된다. source actor는 provenance이며 지식 분리 기준이 아니다. 조건이 다른 관찰/정신모델의 합성 scope와 공통 근거 상속 계약을 후속으로 정한다. `shared` 설정만 켜서 branch 조건 보존을 보장했다고 하지 않는다.
+Q21 확정: 프로젝트 bank 안의 공통·fork·branch 기억을 함께 검색하고 관찰·정신모델 합성에도 사용한다. source actor와 repository/branch는 출처이며 별도 기억 접근 경계가 아니다. 다른 fork의 해결책도 현재 작업에 활용할 수 있도록 제공한다. 다만 “branch A에서 테스트 통과”를 “현재 branch에서도 통과”로 바꾸지 않는다. 합성 결과에도 출처·검증 조건을 유지하고 현재 코드/테스트로 적용 가능성을 확인한다. 상충하는 결론은 출처별로 함께 제시하고 현재본 자동 교체는 보류한다. 기존 사용자 결정 우선 원칙을 유지한다.
+
+물리 scope는 프로젝트 단위를 기준으로 설계하고 branch별 격리 scope는 만들지 않는다. Hindsight 설정과 파생 결과의 출처 보존 구현 계약은 추가 소스 검토로 구체화하며, `shared` 설정만으로 보존이 보장됐다고 주장하지 않는다.
 
 ## 데이터 계약
 
@@ -80,7 +82,7 @@ Q19 확정: 검증된 본문을 companion SQLite에 snapshot으로 보존한다.
 
 ## 검색과 사람의 정정
 
-중앙 노출 동작의 제안은 `submit_evidence`, `get_current`, `search_experience`, `submit_correction`, `forget`, `get_job_status`다. 명칭은 새 companion 계약이며 Hindsight 기본 MCP tool 이름이 아니다. 공통 입력에는 인증된 기기·고정 project·repository/branch/commit 조건을 둔다. 클라이언트가 bank ID나 다른 프로젝트를 임의 선택하지 못한다.
+중앙 노출 동작의 제안은 `submit_evidence`, `get_current`, `search_experience`, `submit_correction`, `forget`, `get_job_status`다. 명칭은 새 companion 계약이며 Hindsight 기본 MCP tool 이름이 아니다. 공통 입력에는 인증된 기기·고정 project와 현재 작업의 repository/branch/commit 맥락을 둔다. 프로젝트는 강제 필터이며 fork·branch는 관련성 판단과 출처 설명에 사용한다. 기본 조회는 같은 프로젝트의 다른 fork·branch 기억도 포함한다. 클라이언트가 bank ID나 다른 프로젝트를 임의 선택하지 못한다.
 
 `get_current`는 Q19의 채택본과 상태·revision·근거를 반환한다. 주제 목록·필터 조회로 시작하며 별도의 semantic index를 만들지 않는다. `search_experience`는 Hindsight recall/reflect를 사용하되 source ID·scope·epoch를 반환 직전에 검증한다. 완전한 lineage가 확인되지 않는 파생 결과는 현재 지식으로 반환하지 않고 제외/보류한다. 삭제 후 영향 프로젝트의 엔진 검색은 정리 완료까지 차단한다.
 
@@ -145,6 +147,6 @@ Hindsight의 추출·통합·refresh·reflect·embedding 호출 모두 비용 �
 
 Q19 확정: companion에 검증된 현재 본문·revision·근거 snapshot을 보존한다. Q20 확정: 명시적 삭제 시 영향 프로젝트 bank를 새 generation으로 재구축하며 중단·재추출 비용과 필요한 공유 worker 일시 정지를 수용한다.
 
-다음 사용자 결정은 Q21의 공통/분기 전용 기억 적용 정책이다. 추천은 공통 기억을 상속하되 명시된 repository·branch 조건의 기억은 해당 범위에서만 적용하고, 범위가 불명확하거나 충돌하면 보류하는 것이다. 한 fork의 경험을 자동으로 프로젝트 공통 규칙으로 승격하지 않는다. 아직 미확정이며 물리 observation scope/API 계약의 구현 가능성 검토와 구별한다.
+Q21 확정: 사용자는 fork·branch 기억도 함께 적용하도록 선택했다. 기존의 해당 분기 한정 적용 추천은 대체한다. 같은 프로젝트 안에서 함께 검색·합성·활용하고 출처·검증 조건을 보존한다. 충돌 처리와 실제 코드 확인 원칙은 유지한다.
 
-후속: 적용 조건별 observation scope, 구체 HTTP/MCP schema·에러, reader/이벤트별 adapter, 제공자 비용 경계, 언어·실행 단위·백업/복구 절차를 작성한다. engine 선택이 끝났다고 현재 문서를 최종 설계로 부르지 않는다. 구현은 시작하지 않는다.
+후속: 프로젝트 단위 observation scope와 파생 출처 보존, 구체 HTTP/MCP schema·에러, reader/이벤트별 adapter, 제공자 비용 경계, 언어·실행 단위·백업/복구 절차를 작성한다. engine 선택이 끝났다고 현재 문서를 최종 설계로 부르지 않는다. 구현은 시작하지 않는다.
