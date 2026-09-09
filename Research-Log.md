@@ -1,0 +1,110 @@
+# 조사 기록과 유지 규칙
+
+기준일: **2026-09-09** · 상태: **초기 조사 문서 게시**
+
+## 조사 범위와 근거 수준
+
+이 기록은 프로젝트 기억과 자동 지식 갱신을 조사한 세션의 요구사항, 사실, 출처와 판단을 정리한 것이다.
+이번 문서 작성에서 새로운 광범위 조사, 설치, 런타임 검증을 추가하지 않았다.
+공식 문서·저장소 소스, README 수준 검토, 메타데이터만 본 후보를 구분한다.
+로컬 vault는 읽기 전용으로 조사되었으며 비공개 원문은 공개 문서에 복사하지 않는다.
+
+| 근거 | 기준 |
+| --- | --- |
+| ai-memory | v2.1.1, 2026-09-08 릴리스 |
+| ECC | SHA `5064474d4d762dc9640234a41617cccb79185cec` |
+| 별 수 | 2026-09-09 GitHub REST `stargazers_count` 조회 스냅샷 |
+| 기타 문서·main 소스 | 조사 시점 내용, 이후 변경 가능 |
+| 로컬 설치 스킬 | planning-with-files 3.12.1, 당시 upstream 3.17 계열과 차이 |
+| 로컬 CLI | Codex 0.153.4 / OpenCode 1.18.20 / Claude 2.1.71 |
+| 메모리 엔진 실행 | 미설치·미시험 |
+
+버전 근거: [ai-memory 릴리스](https://github.com/akitaonrails/ai-memory/releases/tag/v2.1.1) · [ECC 검토 커밋](https://github.com/affaan-m/ECC/tree/5064474d4d762dc9640234a41617cccb79185cec) · [planning-with-files](https://github.com/othmanadi/planning-with-files)
+
+## 조사와 결정의 흐름
+
+1. 최초 다섯 후보에서 실행 계획, 원문 기억, 외부 문서, 지식 분류, 공통 기억 기반의 역할을 나눴다.
+2. 사용자가 ai-memory를 기반으로 선택했다.
+3. 현재 지식의 갱신과 높은 인기도의 보완 후보를 추가로 검토했다.
+4. Hindsight를 추천하고 ECC 절차 학습을 선택지로 남겼다. 두 도구는 채택하거나 배포하지 않았다.
+5. 로컬 dev vault의 관련 노트와 자동화 경계를 읽기 전용으로 살폈다.
+6. 구성 제안과 검증 계획을 공개 hivemind 위키에 정리하고 두 도식을 추가했다.
+
+## GitHub 인기도 스냅샷
+
+다음 값은 **2026-09-09**에 조회한 REST `stargazers_count` 기록이다.
+현재 실시간 수치나 품질 평가가 아니며, 이 문서 작성 과정에서 다시 조회한 값도 아니다.
+저장소 링크는 후보의 1차 출처다. 초기 다섯 후보와 Basic Memory·claude-mem에는 이 조사에서 보존한 측정값이 없어 공란으로 남겼다.
+
+| 저장소 | 별 수 |
+| --- | ---: |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | 253,959 |
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 243,343 |
+| [mem0ai/mem0](https://github.com/mem0ai/mem0) | 64,913 |
+| [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | 48,038 |
+| [volcengine/OpenViking](https://github.com/volcengine/OpenViking) | 36,051 |
+| [getzep/graphiti](https://github.com/getzep/graphiti) | 30,698 |
+| [topoteretes/cognee](https://github.com/topoteretes/cognee) | 30,590 |
+| [garrytan/gbrain](https://github.com/garrytan/gbrain) | 29,723 |
+| [supermemoryai/supermemory](https://github.com/supermemoryai/supermemory) | 29,297 |
+| [letta-ai/letta](https://github.com/letta-ai/letta) | 24,659 |
+| [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight) | 23,244 |
+| [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) | 14,740 |
+| [NevaMind-AI/memU](https://github.com/NevaMind-AI/memU) | 14,393 |
+| [MemTensor/MemOS](https://github.com/MemTensor/MemOS) | 11,231 |
+| [agentscope-ai/ReMe](https://github.com/agentscope-ai/ReMe) | 3,434 |
+| [langchain-ai/langmem](https://github.com/langchain-ai/langmem) | 1,652 |
+| [LilMGenius/paperthin](https://github.com/LilMGenius/paperthin) | 1,087 |
+| [itechmeat/open-second-brain](https://github.com/itechmeat/open-second-brain) | 395 |
+| [akitaonrails/ai-memory](https://github.com/akitaonrails/ai-memory) | — |
+| [othmanadi/planning-with-files](https://github.com/othmanadi/planning-with-files) | — |
+| [huggingface/funes](https://github.com/huggingface/funes) | — |
+| [upstash/context7](https://github.com/upstash/context7) | — |
+| [tsingyuai/growth-lab](https://github.com/tsingyuai/growth-lab) | — |
+| [basicmachines-co/basic-memory](https://github.com/basicmachines-co/basic-memory) | — |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | — |
+
+## 이후 설명에서 유지해야 할 정정
+
+| 오래되었거나 과도한 해석 | 현재 기록 | 근거 |
+| --- | --- | --- |
+| Mem0 OSS는 add 시 자동 수정·삭제 | OSS v3 자동 add는 ADD-only, 수동 update/delete는 존재 | [마이그레이션](https://docs.mem0.ai/migration/oss-v2-to-v3) |
+| Hindsight에 삭제 처리가 전혀 없음 | 관찰 삭제·재도출은 있고 페이지 stale 삭제 감지가 공백 | [관찰](https://hindsight.vectorize.io/developer/observations) · [페이지 API](https://hindsight.vectorize.io/developer/api/knowledge-pages) |
+| Hindsight Knowledge Pages도 로드맵 | 백엔드는 구현, Obsidian mental-model UX가 로드맵 | [페이지](https://hindsight.vectorize.io/developer/knowledge-pages) · [플러그인](https://hindsight.vectorize.io/sdks/integrations/obsidian) |
+| ai-memory 개선은 모두 기본 ON | 세션 통합·경험 추출은 opt-in OFF, 백그라운드 개선과 구분 | [개선 루프](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/auto-improvement-loop.md) · [경험](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/experience.md) |
+| ai-memory는 모든 정본 페이지를 자동 수정 | 패치 대상은 `_rules/`·`procedures/` | [소스](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/crates/ai-memory-consolidate/src/auto_improve.rs#L939) |
+| ECC는 세 에이전트에서 동일한 관찰 학습 | Claude 중심, Codex/OpenCode는 부분 지원 | [Codex 훅](https://github.com/affaan-m/ECC/blob/main/hooks/codex-hooks.json) · [OpenCode](https://github.com/affaan-m/ECC/blob/main/.opencode/plugins/ecc-hooks.ts) |
+| claude-mem Codex는 watcher만 지원 | 현재 네이티브 Codex 훅 존재 | [Codex 설치기](https://github.com/thedotmack/claude-mem/blob/main/src/services/integrations/CodexCliInstaller.ts) |
+| planning-with-files는 OpenCode 미지원 | 현재 upstream 통합 존재, 설치 버전·경로 주의 | [저장소](https://github.com/othmanadi/planning-with-files) |
+| 과거 Letta sleeptime이 현재 소형 보완재 | V1 은퇴·미지원, 현재 letta-code 경로와 구분 | [저장소](https://github.com/letta-ai/letta) |
+
+로컬 ECC 노트의 2026-08-26 별 수 243,371은 과거 기록이다. 이번 스냅샷의 253,959와 혼용하지 않는다.
+로컬 생성 노트의 결론은 최신 공개 원본의 검토 내용을 덮어쓰는 근거로 쓰지 않는다.
+
+## 미해결 사실과 운영 조건
+
+- ai-memory–Hindsight 네이티브 bridge는 확인하지 못했으며 제안 연결은 미구현이다.
+- Hindsight 원본 삭제가 최종 Knowledge Pages에 어떻게 반영되는지 실행 확인이 필요하다.
+- ECC confidence decay의 실행 observer/CLI 동작은 검증되지 않았다.
+- 한국어 recall, 프로젝트 격리, 에이전트 전환, 중복·실패 재시도는 시험하지 않았다.
+- gbrain은 README만, ReMe와 open-second-brain은 메타데이터만 봤다.
+- LLM 제공자·개인정보·예산·다중 기기·UI 편집 범위는 미결정이다.
+
+## 변경 시 유지 규칙
+
+이 주제의 조사·결정·구현이 바뀌는 작업에서는 완료 전에 영향받는 위키 페이지와 이 기록을 함께 갱신한다.
+근거 날짜, 버전 또는 SHA를 남기고 기존 편집을 보존하며 force push를 하지 않는다.
+폐기된 결론은 역사로 남기되 활성 추천에서 제거한다.
+공개 위키를 문서의 원본으로 유지하고 메인 저장소에 같은 본문을 중복 관리하지 않는다.
+
+메인 저장소에 [AGENTS.md](https://github.com/Arous/hivemind/blob/master/AGENTS.md)와 [CLAUDE.md](https://github.com/Arous/hivemind/blob/master/CLAUDE.md) 참조를 게시해 유지 규칙을 남겼다. 이번 조사가 시작된 로컬 작업 공간에도 이 주제에 한정한 Wiki 갱신 지침을 추가했다.
+이 규칙은 에이전트가 관련 작업을 할 때 따르는 작업 흐름이며, 외부 변경을 상시 감시하는 자율 데몬이 아니다.
+갱신 후 실제 페이지·목차·그림·출처 링크를 확인하고 게시 URL을 완료 보고에 남긴다.
+
+## 변경 이력
+
+| 날짜 | 변경 | 상태 |
+| --- | --- | --- |
+| 2026-09-09 | 조사 스냅샷, ai-memory 기반 결정, Hindsight 추천, 후보 비교, Obsidian 제안, 검증 계획을 7개 페이지와 사이드바로 작성 | 7개 페이지·사이드바·도식 2개 게시 |
+
+문서 본문과 유지 지침 초안 작성은 설치된 Codex CLI의 `gpt-6-astra`, 추론 `low`에 위임했다. 내장 위임 도구의 세션 한도 때문에 CLI 경로를 사용했으며, 최종 검토·도식·게시를 이어서 수행했다.

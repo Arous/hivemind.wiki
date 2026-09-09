@@ -1,0 +1,90 @@
+# 기반 도구와 최초 후보
+
+기준일: **2026-09-09** · 문서·소스 검토 결과이며 실행 시험 결과가 아니다.
+
+## 최초 다섯 후보의 역할
+
+| 후보 | 주 역할 | 이번 판단 |
+| --- | --- | --- |
+| [ai-memory](https://github.com/akitaonrails/ai-memory) | 세션 캡처, 공통 기억, Markdown 위키 | 기반 채택 |
+| [planning-with-files](https://github.com/othmanadi/planning-with-files) | 작업 계획과 복구 상태 | 임시 작업 관리 보조 |
+| [funes](https://github.com/huggingface/funes) | 원문 대화 보존과 검색 | 기록 검색 대안 |
+| [Context7](https://github.com/upstash/context7) | 외부 라이브러리 문서 검색 | 프로젝트 기억과 별도 역할 |
+| [Growth Lab](https://github.com/tsingyuai/growth-lab) | 성장 업무 워크플로와 지식 분류 | 분류 원칙 참고 |
+
+## ai-memory: 채택한 기반
+
+평가 버전은 **v2.1.1**, 릴리스 날짜는 **2026-09-08**이다. Rust 로컬 서버이며 Git Markdown 위키가 데이터 원본이고 SQLite는 파생 인덱스다. [릴리스](https://github.com/akitaonrails/ai-memory/releases/tag/v2.1.1) · [사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
+
+### 에이전트별 캡처
+
+- Claude Code: 네이티브 캡처가 있으며, 마지막 assistant 응답의 추가 캡처는 이중 명시 동의가 필요한 선택 기능이다.
+- Codex: CLI 0.145.0부터 네이티브 SessionEnd를 사용하고, 이전 버전에는 finalize 대체 경로가 있다.
+- OpenCode: 생성된 TypeScript 플러그인으로 캡처한다.
+- 공통 MCP: 검색·쓰기 인터페이스이며, 일반 MCP 지원만으로 네이티브 자동 캡처가 생기는 것은 아니다.
+
+에이전트별 지원 범위와 조건은 [지원 표](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/support-matrix.md)에 근거한다.
+
+### 프로젝트와 실행 범위
+
+`.ai-memory.toml`로 workspace/project 범위를 명시한다. 정적 클라이언트도 두 범위를 다룰 수 있으며, 마지막으로 활성화한 프로젝트에 의존해 범위를 추측하지 않아야 한다. [표식 파일](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/marker-file.md)
+
+macOS 바이너리와 launchd 운영 경로가 있고 기본 loopback 포트는 49374다. 이는 배포 가능성에 대한 문서 정보이며 이 환경에서 서버를 실행했다는 뜻은 아니다. [macOS](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/macos.md)
+
+세션 요약과 인계를 캡처하지만, 작업 도중의 MCP recall은 에이전트 라우팅에 달려 있다. 캡처 성공과 다음 작업의 적절한 기억 사용은 각각 검증해야 한다. [사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
+
+### 서로 다른 세 가지 개선 경로
+
+| 기능 | 기본 상태·조건 | 해석 |
+| --- | --- | --- |
+| 세션 종료 LLM consolidation | opt-in, 기본 OFF | 종료 때 수행하는 LLM 통합 |
+| 백그라운드 auto-improve | LLM을 쓰는 구성에서 활성 | 제안을 만들고 기본 자동 승인, 수동 검토 선택 가능 |
+| 여러 세션의 experience 추출 | opt-in, 기본 OFF | 교차 세션 근거에서 재사용 경험 추출 |
+
+세 기능의 기본값을 하나의 “자동 학습” 스위치로 설명하면 안 된다. [자동 개선 루프](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/auto-improvement-loop.md) · [경험 추출](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/experience.md)
+
+auto-improve는 일회성·no-op·smoke 근거를 걸러 제안을 준비한다. 제안은 기본적으로 자동 승인되지만 수동 검토 모드도 있다. [자동 개선 루프](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/auto-improvement-loop.md)
+
+경험 추출 설정은 `[auto_improve.scheduler]`의 `experience_every_sessions=5`, `experience_sessions=10`이며 최소 두 세션의 근거를 요구한다. 활성화 이후 주기를 시작하는 방식이지, 과거 전체 기록을 자동 순회하는 기능으로 설명하면 안 된다. [경험 추출](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/experience.md)
+
+### 현재 지식 갱신의 한계
+
+소스의 `load_patchable_pages`는 `_rules/`와 `procedures/`만 읽는다. 임의의 결정·개념 정본 페이지까지 전면 관리한다고 볼 수 없다. [v2.1.1 소스](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/crates/ai-memory-consolidate/src/auto_improve.rs#L939)
+
+Curator는 보고서 전용이다. 보고서를 승인한다고 실제 페이지 병합까지 실행되지는 않는다. [Companion crates](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/companion-crates.md)
+
+규칙 승격 설계는 명시적으로 아직 구현되지 않았다. 설계 문서가 있다는 사실을 현재 기능으로 옮겨 적지 않는다. [규칙 승격 설계](https://github.com/akitaonrails/ai-memory/blob/main/docs/design-rules-promotion.md)
+
+### UI와 쓰기 경계
+
+`--enable-web`은 프로젝트 트리·메타데이터·검색을 보는 읽기 전용 UI이며 admin SPA는 별도다. Obsidian으로 Markdown을 읽을 수 있어도 다중 작성자 안전성이 자동 제공되지는 않는다. [사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
+
+읽기는 `/api/v1`, 쓰기는 공개 MCP의 `memory_write_page`·`memory_delete_page` 또는 `/admin/write-page`를 이용한다. 서버 뒤에서 런타임 SQLite나 위키를 직접 수정하지 않는다. 기억에 있는 내용 자체를 실행 권한으로 취급하지 않는다. [사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
+
+이 제한은 ai-memory 런타임 데이터에 관한 것이다. 공개 hivemind 문서 위키의 일반 Git Markdown 편집을 금지하는 규칙이 아니다.
+
+## planning-with-files
+
+`task_plan.md`, `findings.md`, `progress.md`로 진행 상태와 복구 맥락을 유지한다. 프로젝트 전체의 의미적 지식을 합성하는 엔진은 아니다. 완료된 루트 계획은 덮어쓰일 수 있고, 비활성 작업 디렉터리가 자동 승격·보관되는 구조로 보지 않는다. [저장소](https://github.com/othmanadi/planning-with-files)
+
+현재 upstream에는 Claude/Codex뿐 아니라 OpenCode 통합도 있다. 설치 경로에 따라 훅 동작이 달라진다. 조사 시 로컬 스킬은 3.12.1이었고 당시 upstream은 3.17 계열이어서, 로컬 버전으로 최신 지원 범위를 단정하면 안 된다. [저장소](https://github.com/othmanadi/planning-with-files)
+
+## funes
+
+원문 transcript를 append-only로 보관하고 파싱·청킹·임베딩한다. LLM 추출·통합 대신 읽을 때 해석하는 접근이며, 능동적인 문맥 주입으로 설명하면 안 된다. [설계 이유](https://github.com/huggingface/funes/blob/main/docs/RATIONALE.md) · [자동화](https://github.com/huggingface/funes/blob/main/docs/automation.md)
+
+Claude/Codex/pi/Hermes 수집은 네이티브로 지원한다. OpenCode는 MCP 읽기는 가능하나 네이티브 캡처는 없다. [수집 소스](https://github.com/huggingface/funes/blob/main/src/traces/source.rs)
+
+기본 저장소는 사용자 단위이며 엄격한 프로젝트별 recall 격리가 기본이라고 볼 수 없다. `sessions --repo`는 recall 필터가 아니다. UI는 TUI이며 웹 지식 UI가 아니다. [Recall](https://github.com/huggingface/funes/blob/main/docs/recall.md) · [설정](https://github.com/huggingface/funes/blob/main/docs/configuration.md)
+
+기본 임베딩 `bge-small-en-v1.5`가 영어용이므로 한국어 의미 검색은 시험이 필요하다는 판단이다. 이는 실제 한국어 성능 측정 결과가 아니다. [설정](https://github.com/huggingface/funes/blob/main/docs/configuration.md)
+
+## Context7
+
+최신·버전별 외부 라이브러리 문서를 가져오는 역할이다. 프로젝트에서 쌓인 경험과 결정의 자동 축적을 대신하지 않는다. 기억 계층과 병행할 수 있는 외부 문서 도구로 분류한다. [저장소](https://github.com/upstash/context7)
+
+## Growth Lab
+
+성장·SEO·샤오홍슈 에이전트 워크플로다. `SOUL.md`는 안정적인 제품 지식, `memory/<model>/`은 날짜별 실행 근거, Skills는 절차를 담는다. [영문 README](https://github.com/tsingyuai/growth-lab/blob/main/README.en.md) · [메모리 안내](https://github.com/tsingyuai/growth-lab/blob/main/memory/README.md)
+
+사실·사용자 진술·가설을 구분하고 충돌을 보존하는 분류 원칙이 유용하다. 범용 상시 다중 에이전트 기억 런타임이나 기억 UI로 분류하지 않는다. [에이전트 지침](https://github.com/tsingyuai/growth-lab/blob/main/AGENTS.md)

@@ -1,0 +1,13 @@
+**프로젝트 기억 위키**
+
+- [홈](https://github.com/Arous/hivemind/wiki/Home)
+- [요구사항과 결정](https://github.com/Arous/hivemind/wiki/Requirements-and-Decisions)
+- [기반 도구](https://github.com/Arous/hivemind/wiki/Baseline-Tools)
+- [지식 갱신 후보](https://github.com/Arous/hivemind/wiki/Evolution-Tools)
+- [구성과 Obsidian](https://github.com/Arous/hivemind/wiki/Architecture-and-Obsidian)
+- [검증 계획](https://github.com/Arous/hivemind/wiki/Validation)
+- [조사 기록](https://github.com/Arous/hivemind/wiki/Research-Log)
+
+기준: 2026-09-09
+
+ai-memory 기반 채택 · Hindsight 추천·미시험
