@@ -234,3 +234,9 @@ Home, Requirements-and-Decisions, Final-Design, Architecture-and-Obsidian, Histo
 사용자가 “21- fork, branch 기억도 함께 적용.”으로 답했다. 해당 분기에만 적용하자는 추천을 대체하고 같은 프로젝트의 공통·fork·branch 기억을 함께 검색·합성·활용한다. 출처·검증 당시 repository/branch/commit은 유지하며 branch 불일치 자체로 제외하지 않는다. 다른 분기에서 성공한 결과를 현재 코드의 검증 완료로 바꾸지 않으며 충돌은 기존 정책대로 보류한다.
 
 Home·요구사항·현재 설계·과거 승격·검증·ADR-0003·현재 도식 HTML/PNG를 갱신했다. 신규 제품 사실 조사는 없고 기존 Hindsight pin `1081a2ea4f68d686b3a7b6c4a571b0b0378c65e1`을 유지한다. 설치·구현·실제 추출·모델 호출·런타임 검증은 하지 않았다. 후속은 프로젝트 단위 합성과 출처 보존의 구체 API/데이터 계약이다.
+
+## 2026-11-07 — claude-mem 공개 자료 재조사
+
+[claude-mem v15.10.1](https://github.com/thedotmack/claude-mem/releases/tag/v15.10.1), commit `016c4c34c01f77790b3d47f867319fadf300e49d`의 README·OMP 어댑터·보안 정책과 공식 구조·검색·설정을 살폈다. 캡처·관찰·검색과 외부 전송 경계를 [기반 도구](https://github.com/Arous/hivemind/wiki/Baseline-Tools#claude-mem-2026-11-07-공개-자료-재조사)에 기록했다. 기존 Hindsight 단독 결정은 바꾸지 않았다.
+
+제품 설치, 모델 호출, 사용자 세션 수집 및 기억 기능 실행 시험은 하지 않았다. 프로젝트 격리·삭제·다중 기기·한국어 검색·비용은 측정하지 않았다. 이 기록은 공개 문서와 소스의 주장이지 운영 검증이 아니다.

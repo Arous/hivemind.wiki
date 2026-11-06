@@ -15,6 +15,12 @@
 | [Context7](https://github.com/upstash/context7) | 외부 라이브러리 문서 검색 | 프로젝트 기억과 별도 역할 |
 | [Growth Lab](https://github.com/tsingyuai/growth-lab) | 성장 업무 워크플로와 지식 분류 | 분류 원칙 참고 |
 
+## claude-mem: 2026-11-07 공개 자료 재조사
+
+**문서·소스 검토, 미설치·미실행.** [v15.10.1](https://github.com/thedotmack/claude-mem/releases/tag/v15.10.1), commit [`016c4c34c01f77790b3d47f867319fadf300e49d`](https://github.com/thedotmack/claude-mem/tree/016c4c34c01f77790b3d47f867319fadf300e49d). 세션 관찰·요약을 SQLite에 보관하고 검색·후속 컨텍스트에 활용하는 별도 제품이다. [공식 구조](https://docs.claude-mem.ai/architecture/overview). OMP 어댑터는 도구 결과와 프롬프트를 수집하고 컨텍스트를 주입하며 기본적으로 현재 harness만 주입한다. [고정 버전 OMP 설명](https://github.com/thedotmack/claude-mem/blob/016c4c34c01f77790b3d47f867319fadf300e49d/omp/README.md).
+
+로컬 DB가 곧 외부 전송 금지는 아니다. 공식 보안 정책은 모델 제공자 전송, 기본 활성화된 opt-out 텔레메트리와 선택적 클라우드 동기화를 구분한다. [보안 정책](https://github.com/thedotmack/claude-mem/blob/016c4c34c01f77790b3d47f867319fadf300e49d/.github/SECURITY.md). 자동 secret redaction 기본값은 꺼져 있다. [설정](https://docs.claude-mem.ai/configuration). 프로젝트 격리·정제 후 외부 전송·삭제 전파·중앙 단일 쓰기가 이 프로젝트의 요구를 만족하는지는 시험하지 않았다. 이 조사는 **Hindsight 단독 결정이나 배포 범위를 바꾸지 않는다**.
+
 ## ai-memory: 채택한 기반
 
 평가 버전은 **v2.1.1**, 릴리스 날짜는 **2026-09-08**이다. Rust 로컬 서버이며 Git Markdown 위키가 데이터 원본이고 SQLite에는 파생 검색 인덱스와 DB 전용 운영 상태가 함께 있다. [릴리스](https://github.com/akitaonrails/ai-memory/releases/tag/v2.1.1) · [사용법](https://github.com/akitaonrails/ai-memory/blob/v2.1.1/docs/usage.md)
