@@ -80,6 +80,12 @@ Q19 확정: 검증된 본문을 companion SQLite에 snapshot으로 보존한다.
 
 초기 정신모델 주제 제안은 현재 아키텍처, 결정과 제약, 검증된 개발·테스트 절차, 알려진 실패·주의점이다. 모든 세션마다 모든 모델을 갱신하지 않고 관련 근거가 달라진 주제만 처리한다. 절차는 독립된 성공 근거와 적용 조건을 요구한다. 생성 문서를 새로운 독립 원문으로 retain하지 않는다.
 
+### 관련 조사: Anthropic의 agent memory
+
+2026-11-07에 검토한 [Anthropic 연구](https://www.anthropic.com/research/components-of-agent-memory)는 세션 기록·메모·위키·소량의 주입 문맥을 구분하고, 비동기 dreaming으로 원문과 기억을 대조하는 접근을 설명한다. 해당 회사의 25문항 실험에서 검색만 53%, 위키와 검색은 위키 성장에 따라 54–61%였고, 계약 문서 실험에서는 여러 에이전트가 공유 요약을 덮어써 사실이 누락됐다. 계약별 단일 작성자와 원문 인용을 함께 적용한 후 57개 기준을 충족했으나, 개별 변경의 인과 효과는 분리되지 않았다.
+
+**설계 함의·제안:** 로그나 생성 위키는 진실의 보증이 아니며 근거 확인·단일 채택 경계·버전 경쟁 방지는 여전히 필요하다. 전체 이력을 반복 처리하기보다 관련 주제, 비용, 새 근거와 접근 빈도를 기준으로 재검토 주기를 평가한다. 이 결과는 Hindsight 단독 선택이나 사용자 승인 정책을 변경하지 않으며, Hindsight 또는 이 설계의 실행 성능을 검증한 것이 아니다. [Dreams 공식 문서](https://platform.claude.com/docs/en/managed-agents/dreams)는 연구 프리뷰의 별도 출력 저장소와 검토 경계를 설명한다.
+
 ## 검색과 사람의 정정
 
 중앙 노출 동작의 제안은 `submit_evidence`, `get_current`, `search_experience`, `submit_correction`, `forget`, `get_job_status`다. 명칭은 새 companion 계약이며 Hindsight 기본 MCP tool 이름이 아니다. 공통 입력에는 인증된 기기·고정 project와 현재 작업의 repository/branch/commit 맥락을 둔다. 프로젝트는 강제 필터이며 fork·branch는 관련성 판단과 출처 설명에 사용한다. 기본 조회는 같은 프로젝트의 다른 fork·branch 기억도 포함한다. 클라이언트가 bank ID나 다른 프로젝트를 임의 선택하지 못한다.

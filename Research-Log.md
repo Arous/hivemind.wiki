@@ -240,3 +240,9 @@ Home·요구사항·현재 설계·과거 승격·검증·ADR-0003·현재 도�
 [claude-mem v15.10.1](https://github.com/thedotmack/claude-mem/releases/tag/v15.10.1), commit `016c4c34c01f77790b3d47f867319fadf300e49d`의 README·OMP 어댑터·보안 정책과 공식 구조·검색·설정을 살폈다. 캡처·관찰·검색과 외부 전송 경계를 [기반 도구](https://github.com/Arous/hivemind/wiki/Baseline-Tools#claude-mem-2026-11-07-공개-자료-재조사)에 기록했다. 기존 Hindsight 단독 결정은 바꾸지 않았다.
 
 제품 설치, 모델 호출, 사용자 세션 수집 및 기억 기능 실행 시험은 하지 않았다. 프로젝트 격리·삭제·다중 기기·한국어 검색·비용은 측정하지 않았다. 이 기록은 공개 문서와 소스의 주장이지 운영 검증이 아니다.
+
+## 2026-11-07 — Anthropic agent memory와 dreaming
+
+[The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)(2026-11-06)와 [Dreams 문서](https://platform.claude.com/docs/en/managed-agents/dreams), [Sleep-time Compute 논문](https://arxiv.org/abs/2504.13171)을 검토했다. 기억 계층, 원문 대조, 위키+검색의 25문항 결과, 공유 쓰기 유실과 분리된 문서 작성 사례를 [현재 설계의 관련 조사](https://github.com/Arous/hivemind/wiki/Final-Design#관련-조사-anthropic의-agent-memory)에 근거·제안으로 추가했다.
+
+Hindsight 단독 채택과 승인·범위·삭제 정책을 변경하지 않았다. 이 자료는 벤더 평가 및 연구 프리뷰 설명이며, Hindsight 통합·실제 사용자 세션·기억 품질·비용을 실행 검증하지 않았다. 다이어그램 구조나 확정 구성은 바꾸지 않았다.
