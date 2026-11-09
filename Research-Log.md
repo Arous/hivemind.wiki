@@ -246,3 +246,9 @@ Home·요구사항·현재 설계·과거 승격·검증·ADR-0003·현재 도�
 [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)(2026-11-06)와 [Dreams 문서](https://platform.claude.com/docs/en/managed-agents/dreams), [Sleep-time Compute 논문](https://arxiv.org/abs/2504.13171)을 검토했다. 기억 계층, 원문 대조, 위키+검색의 25문항 결과, 공유 쓰기 유실과 분리된 문서 작성 사례를 [현재 설계의 관련 조사](https://github.com/Arous/hivemind/wiki/Final-Design#관련-조사-anthropic의-agent-memory)에 근거·제안으로 추가했다.
 
 Hindsight 단독 채택과 승인·범위·삭제 정책을 변경하지 않았다. 이 자료는 벤더 평가 및 연구 프리뷰 설명이며, Hindsight 통합·실제 사용자 세션·기억 품질·비용을 실행 검증하지 않았다. 다이어그램 구조나 확정 구성은 바꾸지 않았다.
+
+## 2026-11-09 — gbrain 공개 문서 재조사
+
+[gbrain v0.60.619.0의 기준 commit](https://github.com/garrytan/gbrain/tree/15e3ab8c563a99829ccb872fe3071a285a745ee5)의 README와 검색·정본·기억·공유 경계 문서를 검토하고 [기반 도구](https://github.com/Arous/hivemind/wiki/Baseline-Tools#gbrain-2026-11-09-공개-자료-재조사)에 근거를 추가했다. 앞선 “README만 검토”는 당시 기록으로 보존한다. 파일 재색인과 DB 전체 복구, 철회와 원문·백업 삭제, 로컬과 원격 쓰기 후 그래프 반영을 구분했다.
+
+이는 문서상 동작의 조사이며 설치·코드 실행·사용자 세션 수집·기억 처리·모델 호출·품질·격리·삭제·비용 검증은 하지 않았다. Hindsight 단독 사용자 결정과 기존 정책은 바뀌지 않았다. 기존 도식과 구성은 변경하지 않았다.

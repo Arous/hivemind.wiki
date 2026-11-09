@@ -15,6 +15,14 @@
 | [Context7](https://github.com/upstash/context7) | 외부 라이브러리 문서 검색 | 프로젝트 기억과 별도 역할 |
 | [Growth Lab](https://github.com/tsingyuai/growth-lab) | 성장 업무 워크플로와 지식 분류 | 분류 원칙 참고 |
 
+## gbrain: 2026-11-09 공개 자료 재조사
+
+**문서 검토, 미설치·미실행.** [기준 commit `15e3ab8c`](https://github.com/garrytan/gbrain/tree/15e3ab8c563a99829ccb872fe3071a285a745ee5) (v0.60.619.0). 키 없는 키워드 검색에서 시작하고 선택적으로 벡터 검색·그래프·출처 포함 합성을 제공하는 별도 기억 제품이다. [README](https://github.com/garrytan/gbrain/blob/15e3ab8c563a99829ccb872fe3071a285a745ee5/README.md) · [검색 설계](https://github.com/garrytan/gbrain/blob/15e3ab8c563a99829ccb872fe3071a285a745ee5/docs/architecture/RETRIEVAL.md).
+
+공식 문서는 파일에 보존된 지식의 인덱스는 재생성할 수 있으나 DB 전용 지식·이력·철회 원장과 운영 상태는 별도 백업이 필요하다고 구별한다. [정본 경계](https://github.com/garrytan/gbrain/blob/15e3ab8c563a99829ccb872fe3071a285a745ee5/docs/architecture/system-of-record.md). `forget`은 활성 검색에서 철회하며 원문·이력·백업 전체 삭제를 뜻하지 않는다. 로컬 쓰기와 원격 MCP 쓰기는 그래프 추출 시점도 다르다. [기억 경계](https://github.com/garrytan/gbrain/blob/15e3ab8c563a99829ccb872fe3071a285a745ee5/docs/guides/memory-boundaries.md). 인증된 원격 클라이언트의 source/operation grants와 가시성 필터를 로컬 파일·공유 DB 자격증명의 격리로 일반화할 수 없다. [공유 경계](https://github.com/garrytan/gbrain/blob/15e3ab8c563a99829ccb872fe3071a285a745ee5/docs/architecture/brains-and-sources.md#what-confines-remote-callers-and-what-does-not).
+
+**프로젝트 적용 판단:** 외부 전송·프로젝트 격리·삭제·다중 기기·한국어 recall·비용은 이 프로젝트에서 검증하지 않았다. 비교 연구일 뿐 Hindsight 단독 채택을 바꾸거나 두 번째 엔진의 도입을 제안한 결정이 아니다. 그래프 반영 지연·철회와 물리 삭제·DB 백업의 구분은 현재 설계 검토에 참고할 질문이다.
+
 ## claude-mem: 2026-11-07 공개 자료 재조사
 
 **문서·소스 검토, 미설치·미실행.** [v15.10.1](https://github.com/thedotmack/claude-mem/releases/tag/v15.10.1), commit [`016c4c34c01f77790b3d47f867319fadf300e49d`](https://github.com/thedotmack/claude-mem/tree/016c4c34c01f77790b3d47f867319fadf300e49d). 세션 관찰·요약을 SQLite에 보관하고 검색·후속 컨텍스트에 활용하는 별도 제품이다. [공식 구조](https://docs.claude-mem.ai/architecture/overview). OMP 어댑터는 도구 결과와 프롬프트를 수집하고 컨텍스트를 주입하며 기본적으로 현재 harness만 주입한다. [고정 버전 OMP 설명](https://github.com/thedotmack/claude-mem/blob/016c4c34c01f77790b3d47f867319fadf300e49d/omp/README.md).
