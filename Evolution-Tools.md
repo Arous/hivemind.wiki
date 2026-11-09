@@ -133,7 +133,7 @@ OpenCode는 부분 지원이다. 출력이 1,000자로 잘리고 fallback 프로
 
 | 후보 | 확인한 범위 | 이번 분류 |
 | --- | --- | --- |
-| [gbrain](https://github.com/garrytan/gbrain) | README만 확인: cron dream, 사람 중복 정리, 인용, salience, 충돌, 자체 저장소·스킬·구조 | 폭넓은 개인 brain, 심층 구현 미검증 |
+| [gbrain](https://github.com/garrytan/gbrain) | 검색·정본·기억·공유 경계 공식 문서 재검토: [2026-11-09 조사](https://github.com/Arous/hivemind/wiki/Baseline-Tools#gbrain-2026-11-09-공개-자료-재조사) | 별도 개인·공유 brain 후보. 실행·프로젝트 격리·삭제·운영 검증은 하지 않았으며 Hindsight 단독 결정을 바꾸지 않음 |
 | [LangMem](https://github.com/langchain-ai/langmem) | SDK와 백그라운드 기본 구성 요소 | 바로 쓰는 플러그인 아님 |
 | [Paperthin](https://github.com/LilMGenius/paperthin) | ssotize/shower/factchk 스킬 패턴 | 기억 런타임 아님 |
 | [obsidian-skills](https://github.com/kepano/obsidian-skills) | 형식·CLI 도구 | 자동 지식 합성 아님 |

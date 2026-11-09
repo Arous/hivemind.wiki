@@ -93,7 +93,7 @@
 - Hindsight 원본 삭제가 최종 Knowledge Pages에 어떻게 반영되는지 실행 확인이 필요하다.
 - ECC confidence decay의 실행 observer/CLI 동작은 검증되지 않았다.
 - 한국어 recall, 프로젝트 격리, 에이전트 전환, 중복·실패 재시도는 시험하지 않았다.
-- gbrain은 README만, ReMe와 open-second-brain은 메타데이터만 봤다.
+- gbrain은 2026-11-09에 README 외 공식 검색·정본·기억·공유 경계 문서까지 재검토했다. ReMe와 open-second-brain은 당시 메타데이터만 봤다.
 - 외부 전송 범위·여러 Ubuntu 공유·비용 상한 정책은 1차 설계 인터뷰에서 일부 확정했다. 2차 인터뷰에서 1인·중앙 Ubuntu 공유와 자동 반영·삭제 원칙도 확정했다. 3차에서 SSH·fork 공유·쓰기에 대한 경계·대화 검토·삭제/복구·품질 목표까지 합의했다. 엔진·제공자·비용 금액·실제 배포 값은 측정 후 결정한다.
 
 ## 변경 시 유지 규칙
